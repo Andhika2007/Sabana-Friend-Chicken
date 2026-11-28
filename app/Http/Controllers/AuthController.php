@@ -41,11 +41,6 @@ class AuthController extends Controller
     // MENAMPILKAN HALAMAN REGISTER
     public function register()
     {
-        // Hanya Owner yang boleh membuat akun Staff.
-        abort_unless(
-            Auth::user()->role?->role_name === 'owner',
-            403
-        );
 
         return view('auth.register');
     }
@@ -53,10 +48,6 @@ class AuthController extends Controller
     // PROSES REGISTER
     public function store(Request $request)
     {
-        abort_unless(
-            Auth::user()->role?->role_name === 'owner',
-            403
-        );
 
         $validated = $request->validate([
             'name' => 'required|string|max:100',

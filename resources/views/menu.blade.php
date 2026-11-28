@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -380,10 +379,119 @@
                 font-size: 0.75rem;
             }
         }
+
+        /* INTERACTIVE MENU */
+        html { scroll-behavior: smooth; }
+        .navbar { position: sticky; top: 0; z-index: 1030; transition: box-shadow .25s; }
+        .navbar.is-scrolled { box-shadow: 0 5px 24px rgba(80, 30, 30, .10); }
+        .search-clear { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: #777; border-radius: 50%; width: 34px; height: 34px; }
+        .search-clear i { position: static; transform: none; color: inherit; }
+        .search-clear:hover { background: #fff0f0; color: var(--sabana-red-dark); }
+        .menu-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid #f2eeee; padding-bottom: 18px; margin-bottom: 30px; }
+        .menu-toolbar .form-select { width: auto; min-width: 175px; font-size: .85rem; border-radius: 12px; border-color: #e9dddd; }
+        .menu-toolbar .form-select:focus { border-color: var(--sabana-red); box-shadow: 0 0 0 3px #d35a5a20; }
+        .menu-count { color: #6d6666; font-size: .85rem; }
+        .menu-count strong { color: var(--sabana-red-dark); }
+        .category-btn:active, .detail-btn:active, .favorite-btn:active { scale: .96; }
+        .favorite-btn { position: absolute; right: 12px; top: 12px; z-index: 1; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #fff; color: var(--sabana-red-dark); display: grid; place-items: center; box-shadow: 0 3px 12px #0001; transition: background .2s, color .2s, scale .2s; }
+        .favorite-btn:hover, .favorite-btn.is-favorite { background: var(--sabana-red-dark); color: #fff; }
+        .food-badge { max-width: calc(100% - 65px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .detail-btn { background: #fff1f1; color: var(--sabana-red-dark); border: 1px solid #f1dada; font-weight: 600; font-size: .78rem; border-radius: 12px; padding: 9px 10px; width: 100%; transition: .2s; }
+        .detail-btn:hover { background: var(--sabana-red-dark); color: white; border-color: var(--sabana-red-dark); }
+        .product-item.reveal { animation: cardReveal .38s ease both; }
+        @keyframes cardReveal { from { opacity: 0; transform: translateY(13px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-icon { animation: heroFloat 4s ease-in-out infinite; }
+        @keyframes heroFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+        .product-modal .modal-content { border: 0; border-radius: 24px; overflow: hidden; }
+        .modal-product-media { height: 260px; background: #fff0f0; position: relative; }
+        .modal-product-media img { width: 100%; height: 100%; object-fit: cover; }
+        .modal-description { white-space: pre-wrap; overflow-wrap: anywhere; }
+        .back-to-top { position: fixed; right: 22px; bottom: 24px; z-index: 1025; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--sabana-red-dark); color: white; box-shadow: 0 6px 20px #78333340; opacity: 0; visibility: hidden; transform: translateY(12px); transition: .25s; }
+        .back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+        .back-to-top:hover { background: #963737; }
+        .toast-container { bottom: 82px !important; }
+        button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid var(--sabana-red-dark); outline-offset: 3px; }
+        @media (max-width: 576px) {
+            .menu-toolbar { align-items: stretch; }
+            .menu-toolbar > .d-flex { width: 100%; flex-wrap: wrap; }
+            .menu-toolbar .form-select { flex: 1; min-width: 130px; }
+            .category-filter { gap: 8px; }
+            .modal-product-media { height: 210px; }
+            .food-badge { font-size: .63rem; padding: 5px 8px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+        }
+        /* PAGE ENTRANCE / SABANA INTRO */
+        .sabana-intro {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: grid;
+            place-items: center;
+            background: radial-gradient(circle at 50% 35%, #e77c76, var(--sabana-red-dark) 85%);
+            color: #fff;
+            pointer-events: none;
+            animation: introExit .45s .65s ease-in-out both;
+        }
+        .intro-content { text-align: center; padding: 24px; animation: introLogo .55s cubic-bezier(.2,.8,.2,1) both; }
+        .intro-mark { font-size: clamp(2.8rem, 10vw, 5rem); font-weight: 800; letter-spacing: -.06em; line-height: 1.1; }
+        .intro-mark span { color: var(--sabana-yellow); }
+        .intro-caption { margin: 10px 0 22px; font-size: .8rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
+        .intro-line { width: 70px; height: 4px; background: var(--sabana-yellow); border-radius: 10px; margin: auto; animation: introLine .6s ease both; }
+        @keyframes introLogo { from { opacity: 0; transform: translateY(14px) scale(.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes introLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+        @keyframes introExit { from { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; } }
+        @keyframes pageEnter { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes navbarEnter { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+        .navbar > .container { animation: navbarEnter .5s .65s both; }
+        .menu-hero { animation: pageEnter .6s .65s both; }
+        .menu-hero .badge { animation: pageEnter .5s .82s both; }
+        .hero-title { animation: pageEnter .65s .92s both; }
+        .hero-subtitle { animation: pageEnter .65s 1.02s both; }
+        .menu-hero .row > .col-lg-4 { animation: pageEnter .7s .9s both; }
+        .menu-section > .container > .text-center:first-child { animation: pageEnter .55s 1.08s both; }
+        .search-box { animation: pageEnter .55s 1.18s both; }
+        .category-filter { animation: pageEnter .55s 1.28s both; }
+        .menu-toolbar { animation: pageEnter .55s 1.38s both; }
+        @media (prefers-reduced-motion: reduce) {
+            .sabana-intro { display: none; }
+            .navbar > .container, .menu-hero, .menu-hero .badge, .hero-title, .hero-subtitle,
+            .menu-hero .row > .col-lg-4, .menu-section > .container > .text-center:first-child,
+            .search-box, .category-filter, .menu-toolbar, .hero-icon { animation: none !important; }
+        }
     </style>
 </head>
 
 <body>
+
+    <!-- ANIMASI PEMBUKA (dekoratif, tidak menghalangi interaksi) -->
+    <div id="sabanaIntro" class="sabana-intro" aria-hidden="true">
+        <div class="intro-content">
+            <div class="intro-mark">Sabana<span>.</span></div>
+            <p class="intro-caption">Fried Chicken</p>
+            <div class="intro-line"></div>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            const intro = document.getElementById('sabanaIntro');
+            if (!intro) return;
+            const dismiss = () => intro.remove();
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                dismiss();
+                return;
+            }
+            intro.addEventListener('animationend', event => {
+                if (event.target === intro && event.animationName === 'introExit') dismiss();
+            });
+            // Fallback: do not keep the intro on screen if an animation is interrupted.
+            window.setTimeout(dismiss, 1500);
+        })();
+    </script>
+
 
     <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg">
@@ -520,7 +628,11 @@
                     id="searchMenu"
                     class="form-control"
                     placeholder="Cari menu favoritmu..."
-                    aria-label="Cari menu">
+                    aria-label="Cari menu" autocomplete="off">
+
+                <button type="button" id="clearSearch" class="search-clear d-none" aria-label="Hapus pencarian">
+                    <i class="bi bi-x-lg"></i>
+                </button>
 
             </div>
 
@@ -531,7 +643,7 @@
                 <button
                     type="button"
                     class="category-btn active"
-                    data-category="all">
+                    data-category="all" aria-pressed="true">
 
                     <i class="bi bi-grid-fill me-1"></i>
                     Semua Menu
@@ -543,7 +655,7 @@
                     <button
                         type="button"
                         class="category-btn"
-                        data-category="{{ $category->id }}">
+                        data-category="{{ $category->id }}" aria-pressed="false">
 
                         {{ $category->category_name }}
 
@@ -553,6 +665,26 @@
 
             </div>
 
+
+            <!-- MENU TOOLBAR -->
+            <div class="menu-toolbar">
+                <div id="menuCount" class="menu-count" role="status" aria-live="polite"></div>
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" id="favoriteFilter" class="category-btn" aria-pressed="false">
+                        <i class="bi bi-heart me-1"></i> Favorit (<span id="favoriteCount">0</span>)
+                    </button>
+                    <select id="sortMenu" class="form-select" aria-label="Urutkan menu per kategori">
+                        <option value="default">Urutan awal</option>
+                        <option value="price-asc">Harga terendah</option>
+                        <option value="price-desc">Harga tertinggi</option>
+                        <option value="name-asc">Nama A–Z</option>
+                        <option value="name-desc">Nama Z–A</option>
+                    </select>
+                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" id="resetFilters">
+                        <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
+                    </button>
+                </div>
+            </div>
 
             <!-- PRODUCT LIST -->
             <div id="menuContainer">
@@ -588,8 +720,11 @@
 
                                 <div
                                     class="col-6 col-md-4 col-lg-3 product-item"
-                                    data-name="{{ strtolower($product->product_name) }}"
-                                    data-description="{{ strtolower($product->description ?? '') }}">
+                                    data-id="{{ $product->id }}"
+                                    data-name="{{ $product->product_name }}"
+                                    data-description="{{ $product->description ?? '' }}"
+                                    data-price="{{ $product->price }}"
+                                    data-category-name="{{ $category->category_name }}">
 
                                     <div class="food-card">
 
@@ -617,6 +752,10 @@
                                                 </div>
 
                                             @endif
+
+                                            <button type="button" class="favorite-btn" aria-pressed="false" aria-label="Tambahkan {{ $product->product_name }} ke favorit" title="Favorit">
+                                                <i class="bi bi-heart" aria-hidden="true"></i>
+                                            </button>
 
                                             <span class="food-badge">
                                                 {{ $category->category_name }}
@@ -652,6 +791,9 @@
                                                     <i class="bi bi-check-circle-fill me-1"></i>
                                                     Tersedia
                                                 </div>
+                                                <button type="button" class="detail-btn mt-3">
+                                                    <i class="bi bi-eye me-1"></i> Lihat Detail
+                                                </button>
 
                                             </div>
 
@@ -668,7 +810,7 @@
 
                 @empty
 
-                    <div class="empty-state">
+                    <div id="initialEmpty" class="empty-state">
 
                         <i class="bi bi-basket"></i>
 
@@ -693,13 +835,16 @@
                 <i class="bi bi-search"></i>
 
                 <h5 class="mt-3">
-                    Menu Tidak Ditemukan
+                    <span id="noResultsTitle">Menu Tidak Ditemukan</span>
                 </h5>
 
                 <p>
-                    Coba gunakan kata kunci atau kategori lain.
+                    <span id="noResultsText">Coba gunakan kata kunci atau kategori lain.</span>
                 </p>
 
+                <button type="button" id="emptyReset" class="category-btn mt-2">
+                    <i class="bi bi-arrow-counterclockwise me-1"></i> Tampilkan Semua Menu
+                </button>
             </div>
 
         </div>
@@ -790,93 +935,263 @@
     </footer>
 
 
+    <!-- PRODUCT DETAIL MODAL -->
+    <div class="modal fade product-modal" id="productModal" tabindex="-1" aria-labelledby="modalProductName" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <span id="modalCategory" class="text-danger fw-semibold small"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="modal-product-media">
+                        <img id="modalImage" class="d-none" alt="">
+                        <div id="modalPlaceholder" class="food-placeholder"><i class="bi bi-egg-fried"></i></div>
+                    </div>
+                    <div class="p-4">
+                        <h4 id="modalProductName" class="fw-bold"></h4>
+                        <p id="modalDescription" class="modal-description text-muted"></p>
+                        <div id="modalPrice" class="food-price fs-4"></div>
+                        <button type="button" id="modalFavorite" class="detail-btn mt-3"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAVORITE TOAST -->
+    <div class="toast-container position-fixed end-0 p-3">
+        <div id="favoriteToast" class="toast border-0" role="status" aria-live="polite" aria-atomic="true">
+            <div class="toast-header">
+                <i class="bi bi-heart-fill text-danger me-2"></i>
+                <strong class="me-auto">Sabana</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Tutup"></button>
+            </div>
+            <div class="toast-body" id="toastMessage"></div>
+        </div>
+    </div>
+
+    <button type="button" id="backToTop" class="back-to-top" aria-label="Kembali ke atas" title="Kembali ke atas">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
     <!-- BOOTSTRAP JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 
-    <!-- SEARCH & FILTER -->
+    <!-- INTERACTIVE MENU JAVASCRIPT -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-
-            const searchInput = document.getElementById('searchMenu');
-            const categoryButtons = document.querySelectorAll('.category-btn');
-            const categorySections = document.querySelectorAll('.category-section');
-            const noResults = document.getElementById('noResults');
-
+            const $ = id => document.getElementById(id);
+            const search = $('searchMenu');
+            const sort = $('sortMenu');
+            const buttons = [...document.querySelectorAll('.category-btn[data-category]')];
+            const sections = [...document.querySelectorAll('.category-section')];
+            const products = [...document.querySelectorAll('.product-item')];
+            const navbar = document.querySelector('.navbar');
+            const currency = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 });
+            const collator = new Intl.Collator('id', { sensitivity: 'base', numeric: true });
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const storageKey = 'sabana.menu.favorites.v1';
             let selectedCategory = 'all';
+            let favoritesOnly = false;
+            let activeProduct = null;
+            let modalTrigger = null;
+            let favorites = new Set();
+            let storageAvailable = true;
 
-            function filterProducts() {
+            // Restore favorites safely, even if local storage is blocked.
+            try {
+                const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+                if (Array.isArray(saved)) favorites = new Set(saved.map(String));
+            } catch (error) { /* Use an empty list for invalid or inaccessible storage. */ }
 
-                const keyword = searchInput.value.toLowerCase().trim();
-                let totalVisible = 0;
+            const productModal = new bootstrap.Modal($('productModal'));
+            const toast = new bootstrap.Toast($('favoriteToast'), { delay: 2500 });
+            const order = new Map(products.map((product, index) => [product, index]));
+            const visibleState = new WeakMap();
 
-                categorySections.forEach(section => {
+            const normalize = text => String(text || '').toLocaleLowerCase('id-ID').trim();
 
-                    const sectionCategory = section.dataset.category;
-
-                    const categoryMatches =
-                        selectedCategory === 'all' ||
-                        selectedCategory === sectionCategory;
-
-                    let visibleInSection = 0;
-
-                    const products = section.querySelectorAll('.product-item');
-
-                    products.forEach(product => {
-
-                        const name = product.dataset.name || '';
-                        const description = product.dataset.description || '';
-
-                        const searchMatches =
-                            name.includes(keyword) ||
-                            description.includes(keyword);
-
-                        const visible = categoryMatches && searchMatches;
-
-                        product.classList.toggle('d-none', !visible);
-
-                        if (visible) {
-                            visibleInSection++;
-                            totalVisible++;
-                        }
-
-                    });
-
-                    section.classList.toggle(
-                        'd-none',
-                        visibleInSection === 0
-                    );
-
-                });
-
-                noResults.classList.toggle(
-                    'd-none',
-                    totalVisible > 0 || categorySections.length === 0
-                );
+            function animateCard(product) {
+                if (reduceMotion.matches) return;
+                product.classList.remove('reveal');
+                void product.offsetWidth;
+                product.classList.add('reveal');
             }
 
-            searchInput.addEventListener('input', filterProducts);
-
-            categoryButtons.forEach(button => {
-
-                button.addEventListener('click', function () {
-
-                    categoryButtons.forEach(btn => {
-                        btn.classList.remove('active');
+            // Search, category and favorite filters work together.
+            function filterProducts() {
+                const words = normalize(search.value).split(/\s+/).filter(Boolean);
+                let total = 0;
+                $('clearSearch').classList.toggle('d-none', search.value.length === 0);
+                sections.forEach(section => {
+                    const categoryMatches = selectedCategory === 'all' || selectedCategory === section.dataset.category;
+                    let count = 0;
+                    section.querySelectorAll('.product-item').forEach(product => {
+                        const searchable = normalize([product.dataset.name, product.dataset.description, product.dataset.categoryName].join(' '));
+                        const visible = categoryMatches && words.every(word => searchable.includes(word)) && (!favoritesOnly || favorites.has(product.dataset.id));
+                        product.classList.toggle('d-none', !visible);
+                        if (visible) { count++; total++; }
+                        if (visible && visibleState.get(product) !== true) animateCard(product);
+                        visibleState.set(product, visible);
                     });
-
-                    this.classList.add('active');
-
-                    selectedCategory = this.dataset.category;
-
-                    filterProducts();
-
+                    section.classList.toggle('d-none', count === 0);
                 });
+                $('menuCount').textContent = `Menampilkan ${total} dari ${products.length} menu`;
+                if ($('initialEmpty')) $('initialEmpty').classList.toggle('d-none', products.length > 0);
+                const noProducts = products.length === 0;
+                $('noResults').classList.toggle('d-none', total > 0 || (noProducts && !!$('initialEmpty')));
+                $('noResultsTitle').textContent = noProducts ? 'Belum Ada Menu' : favoritesOnly ? 'Tidak Ada Favorit yang Cocok' : 'Menu Tidak Ditemukan';
+                $('noResultsText').textContent = noProducts ? 'Menu Sabana belum tersedia saat ini.' : favoritesOnly ? 'Simpan menu dengan ikon hati atau ubah filter pencarian.' : 'Coba gunakan kata kunci atau kategori lain.';
+                $('emptyReset').classList.toggle('d-none', noProducts);
+            }
 
+            function selectCategory(value) {
+                selectedCategory = value;
+                buttons.forEach(button => {
+                    const active = button.dataset.category === value;
+                    button.classList.toggle('active', active);
+                    button.setAttribute('aria-pressed', String(active));
+                });
+            }
+
+            // Preserve category groups while sorting the cards inside each group.
+            function sortProducts() {
+                sections.forEach(section => {
+                    const items = [...section.querySelectorAll('.product-item')];
+                    if (!items.length) return;
+                    const parent = items[0].parentElement;
+                    items.sort((a, b) => {
+                        let result = 0;
+                        switch (sort.value) {
+                            case 'price-asc': result = Number(a.dataset.price) - Number(b.dataset.price); break;
+                            case 'price-desc': result = Number(b.dataset.price) - Number(a.dataset.price); break;
+                            case 'name-asc': result = collator.compare(a.dataset.name, b.dataset.name); break;
+                            case 'name-desc': result = collator.compare(b.dataset.name, a.dataset.name); break;
+                        }
+                        return result || order.get(a) - order.get(b);
+                    });
+                    items.forEach(item => parent.appendChild(item));
+                });
+                filterProducts();
+            }
+
+            function renderFavorites() {
+                let count = 0;
+                products.forEach(product => {
+                    const active = favorites.has(product.dataset.id);
+                    if (active) count++;
+                    const button = product.querySelector('.favorite-btn');
+                    button.classList.toggle('is-favorite', active);
+                    button.setAttribute('aria-pressed', String(active));
+                    button.setAttribute('aria-label', `${active ? 'Hapus' : 'Tambahkan'} ${product.dataset.name} ${active ? 'dari' : 'ke'} favorit`);
+                    button.querySelector('i').className = active ? 'bi bi-heart-fill' : 'bi bi-heart';
+                });
+                $('favoriteCount').textContent = count;
+                $('favoriteFilter').classList.toggle('active', favoritesOnly);
+                $('favoriteFilter').setAttribute('aria-pressed', String(favoritesOnly));
+                if (activeProduct) {
+                    const active = favorites.has(activeProduct.dataset.id);
+                    $('modalFavorite').textContent = active ? '♥ Hapus dari Favorit' : '♡ Tambahkan ke Favorit';
+                    $('modalFavorite').setAttribute('aria-pressed', String(active));
+                }
+            }
+
+            function toggleFavorite(product) {
+                const id = product.dataset.id;
+                const added = !favorites.has(id);
+                if (added) favorites.add(id); else favorites.delete(id);
+                try {
+                    localStorage.setItem(storageKey, JSON.stringify([...favorites]));
+                    storageAvailable = true;
+                } catch (error) { storageAvailable = false; }
+                renderFavorites();
+                filterProducts();
+                $('toastMessage').textContent = `${product.dataset.name} ${added ? 'ditambahkan ke' : 'dihapus dari'} favorit.${storageAvailable ? '' : ' Perubahan hanya tersimpan selama halaman ini terbuka.'}`;
+                toast.show();
+            }
+
+            // Use textContent for database values, not raw HTML.
+            function openDetail(product, trigger) {
+                activeProduct = product;
+                modalTrigger = trigger;
+                $('modalProductName').textContent = product.dataset.name;
+                $('modalCategory').textContent = product.dataset.categoryName;
+                $('modalDescription').textContent = product.dataset.description.trim() || 'Menu lezat pilihan Sabana Fried Chicken.';
+                $('modalPrice').textContent = currency.format(Number(product.dataset.price));
+                const image = product.querySelector('.food-image');
+                const modalImage = $('modalImage');
+                modalImage.classList.add('d-none');
+                $('modalPlaceholder').classList.remove('d-none');
+                modalImage.alt = product.dataset.name;
+                if (image && image.style.display !== 'none') {
+                    modalImage.src = image.getAttribute('src');
+                    if (modalImage.complete && modalImage.naturalWidth) {
+                        modalImage.classList.remove('d-none');
+                        $('modalPlaceholder').classList.add('d-none');
+                    }
+                } else { modalImage.removeAttribute('src'); }
+                renderFavorites();
+                productModal.show(trigger);
+            }
+
+            $('modalImage').addEventListener('load', () => {
+                $('modalImage').classList.remove('d-none');
+                $('modalPlaceholder').classList.add('d-none');
             });
+            $('modalImage').addEventListener('error', () => {
+                $('modalImage').classList.add('d-none');
+                $('modalPlaceholder').classList.remove('d-none');
+            });
+            $('productModal').addEventListener('hidden.bs.modal', () => {
+                if (modalTrigger && modalTrigger.getClientRects().length) modalTrigger.focus();
+                else $('favoriteFilter').focus();
+                modalTrigger = null;
+                activeProduct = null;
+            });
+            $('modalFavorite').addEventListener('click', () => { if (activeProduct) toggleFavorite(activeProduct); });
+            products.forEach(product => {
+                product.querySelector('.favorite-btn').addEventListener('click', () => toggleFavorite(product));
+                product.querySelector('.detail-btn').addEventListener('click', event => openDetail(product, event.currentTarget));
+            });
+            buttons.forEach(button => button.addEventListener('click', () => { selectCategory(button.dataset.category); filterProducts(); }));
+            $('favoriteFilter').addEventListener('click', () => { favoritesOnly = !favoritesOnly; renderFavorites(); filterProducts(); });
+            search.addEventListener('input', filterProducts);
+            search.addEventListener('keydown', event => { if (event.key === 'Escape') { search.value = ''; filterProducts(); } });
+            $('clearSearch').addEventListener('click', () => { search.value = ''; filterProducts(); search.focus(); });
+            sort.addEventListener('change', sortProducts);
 
+            function resetFilters() {
+                search.value = '';
+                sort.value = 'default';
+                favoritesOnly = false;
+                selectCategory('all');
+                renderFavorites();
+                sortProducts();
+            }
+            $('resetFilters').addEventListener('click', resetFilters);
+            $('emptyReset').addEventListener('click', resetFilters);
+
+            // Reveal on scroll, with a fallback for older browsers.
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) { animateCard(entry.target); observer.unobserve(entry.target); }
+                    });
+                }, { threshold: 0.12 });
+                products.forEach(product => observer.observe(product));
+            }
+            function handleScroll() {
+                navbar.classList.toggle('is-scrolled', window.scrollY > 10);
+                $('backToTop').classList.toggle('show', window.scrollY > 350);
+            }
+            window.addEventListener('scroll', handleScroll, { passive: true });
+            $('backToTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' }));
+
+            renderFavorites();
             filterProducts();
-
+            handleScroll();
         });
     </script>
 

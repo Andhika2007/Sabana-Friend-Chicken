@@ -36,6 +36,21 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AuthController::class, 'authenticate'])
         ->name('login.authenticate');
 
+    Route::get('/login', [AuthController::class, 'login'])
+        ->name('login');
+
+    // Proses Login
+    Route::post('/login', [AuthController::class, 'authenticate'])
+        ->name('login.authenticate');
+
+    // Halaman Registrasi Staff
+    Route::get('/register', [AuthController::class, 'register'])
+        ->name('register');
+
+    // Proses Registrasi Staff
+    Route::post('/register', [AuthController::class, 'store'])
+        ->name('register.store');
+
 });
 
 
@@ -62,13 +77,5 @@ Route::middleware('auth')->group(function () {
     | USER MANAGEMENT
     |--------------------------------------------------------------------------
     */
-
-    // Halaman Registrasi Staff
-    Route::get('/register', [AuthController::class, 'register'])
-        ->name('register');
-
-    // Proses Registrasi Staff
-    Route::post('/register', [AuthController::class, 'store'])
-        ->name('register.store');
 
 });
