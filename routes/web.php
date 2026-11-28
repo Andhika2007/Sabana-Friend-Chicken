@@ -1,59 +1,74 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MenuController;
 
+/*
+|--------------------------------------------------------------------------
+| PUBLIC ROUTES
+|--------------------------------------------------------------------------
+| Halaman yang bisa diakses tanpa login.
+*/
+
 // Halaman Home
-Route::get('/', function () {
-    return view('home');
-})->name('home');
+Route::view('/', 'home')->name('home');
 
 // Halaman Menu - Data dari MySQL
 Route::get('/menu', [MenuController::class, 'index'])
     ->name('menu');
 
-// Halaman Dashboard
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->name('dashboard');
 
+/*
+|--------------------------------------------------------------------------
+| GUEST ROUTES
+|--------------------------------------------------------------------------
+| Hanya dapat diakses pengguna yang belum login.
+*/
 
-<?php
-
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\IngredientController;
-
-// HALAMAN YANG BELUM LOGIN
 Route::middleware('guest')->group(function () {
 
+    // Halaman Login
     Route::get('/login', [AuthController::class, 'login'])
         ->name('login');
 
+    // Proses Login
     Route::post('/login', [AuthController::class, 'authenticate'])
         ->name('login.authenticate');
 
 });
 
-// HALAMAN YANG SUDAH LOGIN
+
+/*
+|--------------------------------------------------------------------------
+| AUTHENTICATED ROUTES
+|--------------------------------------------------------------------------
+| Hanya dapat diakses pengguna yang sudah login.
+*/
+
 Route::middleware('auth')->group(function () {
 
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
+    // Dashboard
+    Route::view('/dashboard', 'dashboard')
+        ->name('dashboard');
 
+    // Logout
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
-    // REGISTER STAFF
+
+    /*
+    |--------------------------------------------------------------------------
+    | USER MANAGEMENT
+    |--------------------------------------------------------------------------
+    */
+
+    // Halaman Registrasi Staff
     Route::get('/register', [AuthController::class, 'register'])
         ->name('register');
 
+    // Proses Registrasi Staff
     Route::post('/register', [AuthController::class, 'store'])
         ->name('register.store');
-
-    // CRUD BAHAN BAKU
-    // Masukkan route ingredients yang sudah dibuat sebelumnya di sini.
 
 });
