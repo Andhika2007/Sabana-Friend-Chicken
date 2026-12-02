@@ -10,6 +10,8 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             SabanaMenuSeeder::class,
+            RoleSeeder::class,
+            
         ]);
     }
 }
