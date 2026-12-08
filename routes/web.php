@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -8,6 +9,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\IngredientController;
 use App\Http\Controllers\ProductionController;
 use App\Http\Controllers\RecipeController;
+use App\Http\Controllers\ProductController;
 
 /*
 |--------------------------------------------------------------------------
@@ -135,15 +137,19 @@ Route::middleware('auth')->group(function () {
             ->name('productions.')
             ->group(function () {
 
+                // Daftar dan riwayat produksi
                 Route::get('/', [ProductionController::class, 'index'])
                     ->name('index');
 
+                // Form produksi baru
                 Route::get('/create', [ProductionController::class, 'create'])
                     ->name('create');
 
+                // Simpan produksi
                 Route::post('/', [ProductionController::class, 'store'])
                     ->name('store');
 
+                // Detail produksi
                 Route::get('/{production}', [ProductionController::class, 'show'])
                     ->name('show');
 
@@ -230,6 +236,25 @@ Route::middleware('auth')->group(function () {
                     ->name('update');
 
             });
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | PRODUCT MANAGEMENT
+        |--------------------------------------------------------------------------
+        | OWNER ONLY
+        |--------------------------------------------------------------------------
+        | Fitur:
+        | - Daftar dan pencarian produk
+        | - Tambah produk
+        | - Edit produk
+        | - Upload dan ganti foto produk
+        | - Aktifkan / nonaktifkan produk
+        | - Hapus produk yang aman untuk dihapus
+        */
+
+        Route::resource('products', ProductController::class)
+            ->except(['show']);
 
     });
 
