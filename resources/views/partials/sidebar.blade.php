@@ -2,112 +2,366 @@
     $sidebarUser = auth()->user();
     $sidebarOwner = $sidebarUser?->isOwner() ?? false;
     $sidebarRole = $sidebarOwner ? 'Owner' : 'Staff';
+
+    /*
+    |--------------------------------------------------------------------------
+    | MENU UTAMA
+    |--------------------------------------------------------------------------
+    | Dapat diakses oleh Owner dan Staff.
+    */
+
     $sidebarItems = [
-        ['label' => 'Dashboard', 'route' => 'dashboard', 'icon' => 'bi-grid-1x2-fill', 'active' => 'dashboard'],
-        ['label' => 'Persediaan', 'route' => 'ingredients.index', 'icon' => 'bi-box-seam', 'active' => 'ingredients.*'],
-        ['label' => 'Riwayat Stok', 'route' => 'ingredients.history', 'icon' => 'bi-clock-history', 'active' => 'ingredients.history'],
-        ['label' => 'Produksi Menu', 'route' => 'productions.index', 'icon' => 'bi-fire', 'active' => 'productions.*'],
-        ['label' => 'Katalog Menu', 'route' => 'menu', 'icon' => 'bi-shop', 'active' => 'menu'],
+        [
+            'label' => 'Dashboard',
+            'route' => 'dashboard',
+            'icon' => 'bi-grid-1x2-fill',
+            'active' => 'dashboard',
+        ],
+        [
+            'label' => 'Persediaan',
+            'route' => 'ingredients.index',
+            'icon' => 'bi-box-seam',
+            'active' => 'ingredients.*',
+        ],
+        [
+            'label' => 'Riwayat Stok',
+            'route' => 'ingredients.history',
+            'icon' => 'bi-clock-history',
+            'active' => 'ingredients.history',
+        ],
+        [
+            'label' => 'Produksi Menu',
+            'route' => 'productions.index',
+            'icon' => 'bi-fire',
+            'active' => 'productions.*',
+        ],
+        [
+            'label' => 'Katalog Menu',
+            'route' => 'menu',
+            'icon' => 'bi-shop',
+            'active' => 'menu',
+        ],
     ];
+
+    /*
+    |--------------------------------------------------------------------------
+    | MENU ADMINISTRASI
+    |--------------------------------------------------------------------------
+    | Hanya dapat diakses oleh Owner.
+    */
+
+    $adminItems = [
+        [
+            'label' => 'Manajemen Produk',
+            'route' => 'products.index',
+            'icon' => 'bi-bag-check',
+            'active' => 'products.*',
+        ],
+        [
+            'label' => 'Resep Produk',
+            'route' => 'recipes.index',
+            'icon' => 'bi-journal-text',
+            'active' => 'recipes.*',
+        ],
+        [
+            'label' => 'Tambah Staff',
+            'route' => 'register',
+            'icon' => 'bi-person-plus',
+            'active' => 'register*',
+        ],
+    ];
+
+    /*
+    |--------------------------------------------------------------------------
+    | MENU YANG MEMILIKI ROUTE
+    |--------------------------------------------------------------------------
+    | Agar sidebar tidak mengalami RouteNotFoundException.
+    */
+
+    $sidebarItems = array_values(array_filter(
+        $sidebarItems,
+        fn ($item) => \Illuminate\Support\Facades\Route::has(
+            $item['route']
+        )
+    ));
+
+    $adminItems = array_values(array_filter(
+        $adminItems,
+        fn ($item) => \Illuminate\Support\Facades\Route::has(
+            $item['route']
+        )
+    ));
 @endphp
 
-<!-- Sidebar desktop -->
+
+{{-- ========================================================= --}}
+{{-- SIDEBAR DESKTOP                                           --}}
+{{-- ========================================================= --}}
+
 <aside class="sidebar" aria-label="Navigasi utama">
-    <a href="{{ route('home') }}" class="brand px-3">Sabana<span>.</span></a>
-    <div class="px-3 mt-1 tiny muted">Management System</div>
-    <div class="sidebar-label">Menu utama</div>
+
+    {{-- BRAND --}}
+    <a href="{{ route('home') }}" class="brand px-3">
+        Sabana<span>.</span>
+    </a>
+
+    <div class="px-3 mt-1 tiny muted">
+        Management System
+    </div>
+
+
+    {{-- MENU UTAMA --}}
+    <div class="sidebar-label">
+        Menu utama
+    </div>
 
     @foreach($sidebarItems as $item)
-        @continue(!\Illuminate\Support\Facades\Route::has($item['route']))
+
         @php
+            /*
+             * Khusus Persediaan, jangan aktif
+             * ketika sedang membuka Riwayat Stok.
+             */
+
             $active = $item['route'] === 'ingredients.index'
-                ? request()->routeIs('ingredients.*') && !request()->routeIs('ingredients.history')
+                ? request()->routeIs('ingredients.*')
+                    && !request()->routeIs('ingredients.history')
                 : request()->routeIs($item['active']);
         @endphp
-        <a class="side-link {{ $active ? 'active' : '' }}"
-           href="{{ route($item['route']) }}"
-           @if($active) aria-current="page" @endif>
-            <i class="bi {{ $item['icon'] }}"></i> {{ $item['label'] }}
+
+        <a
+            href="{{ route($item['route']) }}"
+            class="side-link {{ $active ? 'active' : '' }}"
+            @if($active) aria-current="page" @endif
+        >
+            <i class="bi {{ $item['icon'] }}"></i>
+            <span>{{ $item['label'] }}</span>
         </a>
+
     @endforeach
 
-    @if($sidebarOwner && \Illuminate\Support\Facades\Route::has('recipes.index') && \Illuminate\Support\Facades\Route::has('register'))
-        <div class="sidebar-label">Administrasi</div>
-        <a class="side-link {{ request()->routeIs('recipes.*') ? 'active' : '' }}" href="{{ route('recipes.index') }}"><i class="bi bi-journal-text"></i> Resep Produk</a>
-        <a class="side-link {{ request()->routeIs('register*') ? 'active' : '' }}"
-           href="{{ route('register') }}">
-            <i class="bi bi-person-plus"></i> Tambah Staff
-        </a>
+
+    {{-- ADMINISTRASI OWNER --}}
+    @if($sidebarOwner && count($adminItems) > 0)
+
+        <div class="sidebar-label">
+            Administrasi
+        </div>
+
+        @foreach($adminItems as $item)
+
+            @php
+                $active = request()->routeIs(
+                    $item['active']
+                );
+            @endphp
+
+            <a
+                href="{{ route($item['route']) }}"
+                class="side-link {{ $active ? 'active' : '' }}"
+                @if($active) aria-current="page" @endif
+            >
+                <i class="bi {{ $item['icon'] }}"></i>
+                <span>{{ $item['label'] }}</span>
+            </a>
+
+        @endforeach
+
     @endif
 
+
+    {{-- INFORMASI USER DAN LOGOUT --}}
     <div class="sidebar-bottom">
+
         <div class="px-3 mb-3 d-flex align-items-center gap-2">
-            <div class="avatar">{{ mb_strtoupper(mb_substr($sidebarUser->name, 0, 1)) }}</div>
-            <div class="overflow-hidden">
-                <div class="fw-bold text-truncate">{{ $sidebarUser->name }}</div>
-                <div class="tiny muted">{{ $sidebarRole }}</div>
+
+            <div class="avatar">
+                {{ mb_strtoupper(mb_substr($sidebarUser->name, 0, 1)) }}
             </div>
+
+            <div class="overflow-hidden">
+
+                <div class="fw-bold text-truncate">
+                    {{ $sidebarUser->name }}
+                </div>
+
+                <div class="tiny muted">
+                    {{ $sidebarRole }}
+                </div>
+
+            </div>
+
         </div>
+
+        {{-- LOGOUT --}}
         <form method="POST" action="{{ route('logout') }}">
             @csrf
-            <button class="side-link logout-button" type="submit">
-                <i class="bi bi-box-arrow-right"></i> Keluar
+
+            <button
+                class="side-link logout-button"
+                type="submit"
+            >
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Keluar</span>
             </button>
+
         </form>
+
     </div>
+
 </aside>
 
-<!-- Header mobile -->
+
+{{-- ========================================================= --}}
+{{-- HEADER MOBILE                                             --}}
+{{-- ========================================================= --}}
+
 <div class="mobile-header px-3 pt-3 align-items-center justify-content-between">
-    <a href="{{ route('home') }}" class="brand">Sabana<span>.</span></a>
-    <button class="btn btn-light border" type="button"
-            data-bs-toggle="offcanvas" data-bs-target="#mobileMenu"
-            aria-controls="mobileMenu" aria-label="Buka navigasi">
+
+    <a href="{{ route('home') }}" class="brand">
+        Sabana<span>.</span>
+    </a>
+
+    <button
+        class="btn btn-light border"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#mobileMenu"
+        aria-controls="mobileMenu"
+        aria-label="Buka navigasi"
+    >
         <i class="bi bi-list fs-4"></i>
     </button>
+
 </div>
 
-<!-- Sidebar mobile -->
-<div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu"
-     aria-labelledby="mobileMenuTitle">
+
+{{-- ========================================================= --}}
+{{-- SIDEBAR MOBILE / OFFCANVAS                                 --}}
+{{-- ========================================================= --}}
+
+<div
+    class="offcanvas offcanvas-start"
+    tabindex="-1"
+    id="mobileMenu"
+    aria-labelledby="mobileMenuTitle"
+>
+
+    {{-- HEADER OFFCANVAS --}}
     <div class="offcanvas-header">
-        <strong id="mobileMenuTitle" class="brand">Sabana<span>.</span></strong>
-        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
+
+        <strong id="mobileMenuTitle" class="brand">
+            Sabana<span>.</span>
+        </strong>
+
+        <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="offcanvas"
+            aria-label="Tutup"
+        ></button>
+
     </div>
+
+
+    {{-- BODY OFFCANVAS --}}
     <div class="offcanvas-body d-flex flex-column">
-        <div class="sidebar-label mt-0">Menu utama</div>
+
+        {{-- MENU UTAMA --}}
+        <div class="sidebar-label mt-0">
+            Menu utama
+        </div>
+
         @foreach($sidebarItems as $item)
-            @continue(!\Illuminate\Support\Facades\Route::has($item['route']))
+
             @php
                 $active = $item['route'] === 'ingredients.index'
-                    ? request()->routeIs('ingredients.*') && !request()->routeIs('ingredients.history')
+                    ? request()->routeIs('ingredients.*')
+                        && !request()->routeIs('ingredients.history')
                     : request()->routeIs($item['active']);
             @endphp
-            <a class="side-link {{ $active ? 'active' : '' }}"
-               href="{{ route($item['route']) }}"
-               @if($active) aria-current="page" @endif>
-                <i class="bi {{ $item['icon'] }}"></i> {{ $item['label'] }}
+
+            <a
+                href="{{ route($item['route']) }}"
+                class="side-link {{ $active ? 'active' : '' }}"
+                @if($active) aria-current="page" @endif
+            >
+                <i class="bi {{ $item['icon'] }}"></i>
+                <span>{{ $item['label'] }}</span>
             </a>
+
         @endforeach
-        @if($sidebarOwner && \Illuminate\Support\Facades\Route::has('recipes.index') && \Illuminate\Support\Facades\Route::has('register'))
-            <div class="sidebar-label">Administrasi</div>
-        <a class="side-link {{ request()->routeIs('recipes.*') ? 'active' : '' }}" href="{{ route('recipes.index') }}"><i class="bi bi-journal-text"></i> Resep Produk</a>
-            <a class="side-link {{ request()->routeIs('register*') ? 'active' : '' }}"
-               href="{{ route('register') }}">
-                <i class="bi bi-person-plus"></i> Tambah Staff
-            </a>
-        @endif
-        <div class="sidebar-bottom">
-            <div class="px-3 mb-3 d-flex align-items-center gap-2">
-                <div class="avatar">{{ mb_strtoupper(mb_substr($sidebarUser->name, 0, 1)) }}</div>
-                <div><div class="fw-bold">{{ $sidebarUser->name }}</div><div class="tiny muted">{{ $sidebarRole }}</div></div>
+
+
+        {{-- ADMINISTRASI OWNER --}}
+        @if($sidebarOwner && count($adminItems) > 0)
+
+            <div class="sidebar-label">
+                Administrasi
             </div>
+
+            @foreach($adminItems as $item)
+
+                @php
+                    $active = request()->routeIs(
+                        $item['active']
+                    );
+                @endphp
+
+                <a
+                    href="{{ route($item['route']) }}"
+                    class="side-link {{ $active ? 'active' : '' }}"
+                    @if($active) aria-current="page" @endif
+                >
+                    <i class="bi {{ $item['icon'] }}"></i>
+                    <span>{{ $item['label'] }}</span>
+                </a>
+
+            @endforeach
+
+        @endif
+
+
+        {{-- INFORMASI USER DAN LOGOUT --}}
+        <div class="sidebar-bottom">
+
+            <div class="px-3 mb-3 d-flex align-items-center gap-2">
+
+                <div class="avatar">
+                    {{ mb_strtoupper(mb_substr($sidebarUser->name, 0, 1)) }}
+                </div>
+
+                <div class="overflow-hidden">
+
+                    <div class="fw-bold text-truncate">
+                        {{ $sidebarUser->name }}
+                    </div>
+
+                    <div class="tiny muted">
+                        {{ $sidebarRole }}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            {{-- LOGOUT --}}
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button class="side-link logout-button" type="submit">
-                    <i class="bi bi-box-arrow-right"></i> Keluar
+
+                <button
+                    class="side-link logout-button"
+                    type="submit"
+                >
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span>Keluar</span>
                 </button>
+
             </form>
+
         </div>
+
     </div>
+
 </div>
