@@ -3,19 +3,18 @@
 namespace App\Models;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable;
+    use Notifiable;
 
     protected $fillable = [
-        'role_id',
         'name',
         'email',
         'password',
+        'role_id',
     ];
 
     protected $hidden = [
@@ -33,5 +32,15 @@ class User extends Authenticatable
     public function role(): BelongsTo
     {
         return $this->belongsTo(Role::class);
+    }
+
+    public function isOwner(): bool
+    {
+        return $this->role?->role_name === 'owner';
+    }
+
+    public function isStaff(): bool
+    {
+        return $this->role?->role_name === 'staff';
     }
 }

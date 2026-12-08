@@ -1,20 +1,35 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\IngredientController;
+use App\Http\Controllers\ProductionController;
+use App\Http\Controllers\RecipeController;
+
+/*
+|--------------------------------------------------------------------------
+| ROUTE PARAMETER PATTERNS
+|--------------------------------------------------------------------------
+*/
+
+Route::pattern('ingredient', '[0-9]+');
+Route::pattern('production', '[0-9]+');
+Route::pattern('product', '[0-9]+');
+
 
 /*
 |--------------------------------------------------------------------------
 | PUBLIC ROUTES
 |--------------------------------------------------------------------------
-| Halaman yang bisa diakses tanpa login.
+| Halaman yang dapat diakses tanpa login.
 */
 
-// Halaman Home
-Route::view('/', 'home')->name('home');
+Route::view('/', 'home')
+    ->name('home');
 
-// Halaman Menu - Data dari MySQL
 Route::get('/menu', [MenuController::class, 'index'])
     ->name('menu');
 
@@ -23,33 +38,16 @@ Route::get('/menu', [MenuController::class, 'index'])
 |--------------------------------------------------------------------------
 | GUEST ROUTES
 |--------------------------------------------------------------------------
-| Hanya dapat diakses pengguna yang belum login.
+| Hanya pengguna yang belum login.
 */
 
 Route::middleware('guest')->group(function () {
 
-    // Halaman Login
     Route::get('/login', [AuthController::class, 'login'])
         ->name('login');
 
-    // Proses Login
     Route::post('/login', [AuthController::class, 'authenticate'])
         ->name('login.authenticate');
-
-    Route::get('/login', [AuthController::class, 'login'])
-        ->name('login');
-
-    // Proses Login
-    Route::post('/login', [AuthController::class, 'authenticate'])
-        ->name('login.authenticate');
-
-    // Halaman Registrasi Staff
-    Route::get('/register', [AuthController::class, 'register'])
-        ->name('register');
-
-    // Proses Registrasi Staff
-    Route::post('/register', [AuthController::class, 'store'])
-        ->name('register.store');
 
 });
 
@@ -58,24 +56,181 @@ Route::middleware('guest')->group(function () {
 |--------------------------------------------------------------------------
 | AUTHENTICATED ROUTES
 |--------------------------------------------------------------------------
-| Hanya dapat diakses pengguna yang sudah login.
+| Seluruh route di bawah membutuhkan login.
 */
 
 Route::middleware('auth')->group(function () {
 
-    // Dashboard
-    Route::view('/dashboard', 'dashboard')
-        ->name('dashboard');
+    /*
+    |--------------------------------------------------------------------------
+    | LOGOUT
+    |--------------------------------------------------------------------------
+    */
 
-    // Logout
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
 
     /*
     |--------------------------------------------------------------------------
-    | USER MANAGEMENT
+    | DASHBOARD
+    |--------------------------------------------------------------------------
+    | OWNER & STAFF
+    */
+
+    Route::middleware('role:owner,staff')->group(function () {
+
+        Route::get('/dashboard', [DashboardController::class, 'index'])
+            ->name('dashboard');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | INGREDIENT MANAGEMENT
+        |--------------------------------------------------------------------------
+        | OWNER & STAFF
+        */
+
+        Route::prefix('ingredients')
+            ->name('ingredients.')
+            ->group(function () {
+
+                // Daftar bahan baku
+                Route::get('/', [IngredientController::class, 'index'])
+                    ->name('index');
+
+                // Riwayat stok
+                Route::get('/history', [IngredientController::class, 'history'])
+                    ->name('history');
+
+                // Stok masuk
+                Route::get('/{ingredient}/stock-in', [IngredientController::class, 'stockInForm'])
+                    ->name('stock-in-form');
+
+                Route::post('/{ingredient}/stock-in', [IngredientController::class, 'stockIn'])
+                    ->name('stock-in');
+
+                // Stok keluar
+                Route::get('/{ingredient}/stock-out', [IngredientController::class, 'stockOutForm'])
+                    ->name('stock-out-form');
+
+                Route::post('/{ingredient}/stock-out', [IngredientController::class, 'stockOut'])
+                    ->name('stock-out');
+
+                // Detail bahan baku
+                Route::get('/{ingredient}', [IngredientController::class, 'show'])
+                    ->name('show');
+
+            });
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | PRODUCTION MANAGEMENT
+        |--------------------------------------------------------------------------
+        | OWNER & STAFF
+        */
+
+        Route::prefix('productions')
+            ->name('productions.')
+            ->group(function () {
+
+                Route::get('/', [ProductionController::class, 'index'])
+                    ->name('index');
+
+                Route::get('/create', [ProductionController::class, 'create'])
+                    ->name('create');
+
+                Route::post('/', [ProductionController::class, 'store'])
+                    ->name('store');
+
+                Route::get('/{production}', [ProductionController::class, 'show'])
+                    ->name('show');
+
+            });
+
+    });
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | OWNER ONLY
     |--------------------------------------------------------------------------
     */
+
+    Route::middleware('role:owner')->group(function () {
+
+        /*
+        |--------------------------------------------------------------------------
+        | STAFF REGISTRATION
+        |--------------------------------------------------------------------------
+        */
+
+        Route::get('/register', [AuthController::class, 'register'])
+            ->name('register');
+
+        Route::post('/register', [AuthController::class, 'store'])
+            ->name('register.store');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | INGREDIENT CRUD
+        |--------------------------------------------------------------------------
+        */
+
+        Route::prefix('ingredients')
+            ->name('ingredients.')
+            ->group(function () {
+
+                // Form tambah bahan baku
+                Route::get('/create', [IngredientController::class, 'create'])
+                    ->name('create');
+
+                // Simpan bahan baku
+                Route::post('/', [IngredientController::class, 'store'])
+                    ->name('store');
+
+                // Form edit bahan baku
+                Route::get('/{ingredient}/edit', [IngredientController::class, 'edit'])
+                    ->name('edit');
+
+                // Update bahan baku
+                Route::put('/{ingredient}', [IngredientController::class, 'update'])
+                    ->name('update');
+
+                // Hapus bahan baku
+                Route::delete('/{ingredient}', [IngredientController::class, 'destroy'])
+                    ->name('destroy');
+
+            });
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | RECIPE MANAGEMENT
+        |--------------------------------------------------------------------------
+        | OWNER ONLY
+        */
+
+        Route::prefix('recipes')
+            ->name('recipes.')
+            ->group(function () {
+
+                // Daftar resep
+                Route::get('/', [RecipeController::class, 'index'])
+                    ->name('index');
+
+                // Form edit resep
+                Route::get('/{product}/edit', [RecipeController::class, 'edit'])
+                    ->name('edit');
+
+                // Update resep
+                Route::put('/{product}', [RecipeController::class, 'update'])
+                    ->name('update');
+
+            });
+
+    });
 
 });
