@@ -352,8 +352,7 @@
 
                 <button
                     class="side-link logout-button"
-                    type="submit"
-                >
+                    type="submit">
                     <i class="bi bi-box-arrow-right"></i>
                     <span>Keluar</span>
                 </button>
