@@ -1,13 +1,14 @@
 @php
+    use Illuminate\Support\Facades\Route;
+
     $sidebarUser = auth()->user();
     $sidebarOwner = $sidebarUser?->isOwner() ?? false;
     $sidebarRole = $sidebarOwner ? 'Owner' : 'Staff';
 
     /*
     |--------------------------------------------------------------------------
-    | MENU UTAMA
+    | MENU UTAMA - OWNER & STAFF
     |--------------------------------------------------------------------------
-    | Dapat diakses oleh Owner dan Staff.
     */
 
     $sidebarItems = [
@@ -45,9 +46,8 @@
 
     /*
     |--------------------------------------------------------------------------
-    | MENU ADMINISTRASI
+    | ADMINISTRASI - KHUSUS OWNER
     |--------------------------------------------------------------------------
-    | Hanya dapat diakses oleh Owner.
     */
 
     $adminItems = [
@@ -64,51 +64,67 @@
             'active' => 'recipes.*',
         ],
         [
-            'label' => 'Tambah Staff',
-            'route' => 'register',
-            'icon' => 'bi-person-plus',
-            'active' => 'register*',
+            'label' => 'Kelola Karyawan',
+            'route' => 'staff.index',
+            'icon' => 'bi-people',
+            'active' => 'staff.*',
         ],
     ];
 
     /*
     |--------------------------------------------------------------------------
-    | MENU YANG MEMILIKI ROUTE
+    | FILTER ROUTE
     |--------------------------------------------------------------------------
-    | Agar sidebar tidak mengalami RouteNotFoundException.
     */
 
     $sidebarItems = array_values(array_filter(
         $sidebarItems,
-        fn ($item) => \Illuminate\Support\Facades\Route::has(
-            $item['route']
-        )
+        fn ($item) => Route::has($item['route'])
     ));
 
     $adminItems = array_values(array_filter(
         $adminItems,
-        fn ($item) => \Illuminate\Support\Facades\Route::has(
-            $item['route']
-        )
+        fn ($item) => Route::has($item['route'])
     ));
+
+    /*
+    |--------------------------------------------------------------------------
+    | MENU AKTIF
+    |--------------------------------------------------------------------------
+    */
+
+    $isSidebarActive = function ($item) {
+
+        if ($item['route'] === 'ingredients.index') {
+            return request()->routeIs('ingredients.*')
+                && !request()->routeIs('ingredients.history');
+        }
+
+        if ($item['route'] === 'staff.index') {
+            return request()->routeIs('staff.*')
+                || request()->routeIs('register*');
+        }
+
+        return request()->routeIs($item['active']);
+    };
 @endphp
 
 
-{{-- ========================================================= --}}
-{{-- SIDEBAR DESKTOP                                           --}}
-{{-- ========================================================= --}}
+{{-- ====================================================== --}}
+{{-- SIDEBAR DESKTOP                                        --}}
+{{-- ====================================================== --}}
 
 <aside class="sidebar" aria-label="Navigasi utama">
 
     {{-- BRAND --}}
-    <a href="{{ route('home') }}" class="brand px-3">
+    <a href="{{ route('home') }}"
+       class="brand px-3">
         Sabana<span>.</span>
     </a>
 
     <div class="px-3 mt-1 tiny muted">
         Management System
     </div>
-
 
     {{-- MENU UTAMA --}}
     <div class="sidebar-label">
@@ -118,21 +134,15 @@
     @foreach($sidebarItems as $item)
 
         @php
-            /*
-             * Khusus Persediaan, jangan aktif
-             * ketika sedang membuka Riwayat Stok.
-             */
-
-            $active = $item['route'] === 'ingredients.index'
-                ? request()->routeIs('ingredients.*')
-                    && !request()->routeIs('ingredients.history')
-                : request()->routeIs($item['active']);
+            $active = $isSidebarActive($item);
         @endphp
 
         <a
             href="{{ route($item['route']) }}"
             class="side-link {{ $active ? 'active' : '' }}"
-            @if($active) aria-current="page" @endif
+            @if($active)
+                aria-current="page"
+            @endif
         >
             <i class="bi {{ $item['icon'] }}"></i>
             <span>{{ $item['label'] }}</span>
@@ -151,15 +161,15 @@
         @foreach($adminItems as $item)
 
             @php
-                $active = request()->routeIs(
-                    $item['active']
-                );
+                $active = $isSidebarActive($item);
             @endphp
 
             <a
                 href="{{ route($item['route']) }}"
                 class="side-link {{ $active ? 'active' : '' }}"
-                @if($active) aria-current="page" @endif
+                @if($active)
+                    aria-current="page"
+                @endif
             >
                 <i class="bi {{ $item['icon'] }}"></i>
                 <span>{{ $item['label'] }}</span>
@@ -170,10 +180,11 @@
     @endif
 
 
-    {{-- INFORMASI USER DAN LOGOUT --}}
+    {{-- USER & LOGOUT --}}
     <div class="sidebar-bottom">
 
-        <div class="px-3 mb-3 d-flex align-items-center gap-2">
+        <div class="px-3 mb-3 d-flex
+                    align-items-center gap-2">
 
             <div class="avatar">
                 {{ mb_strtoupper(mb_substr($sidebarUser->name, 0, 1)) }}
@@ -193,13 +204,14 @@
 
         </div>
 
-        {{-- LOGOUT --}}
-        <form method="POST" action="{{ route('logout') }}">
+        <form method="POST"
+              action="{{ route('logout') }}">
+
             @csrf
 
             <button
-                class="side-link logout-button"
                 type="submit"
+                class="side-link logout-button"
             >
                 <i class="bi bi-box-arrow-right"></i>
                 <span>Keluar</span>
@@ -212,13 +224,15 @@
 </aside>
 
 
-{{-- ========================================================= --}}
-{{-- HEADER MOBILE                                             --}}
-{{-- ========================================================= --}}
+{{-- ====================================================== --}}
+{{-- MOBILE HEADER                                          --}}
+{{-- ====================================================== --}}
 
-<div class="mobile-header px-3 pt-3 align-items-center justify-content-between">
+<div class="mobile-header px-3 pt-3
+            align-items-center justify-content-between">
 
-    <a href="{{ route('home') }}" class="brand">
+    <a href="{{ route('home') }}"
+       class="brand">
         Sabana<span>.</span>
     </a>
 
@@ -236,9 +250,9 @@
 </div>
 
 
-{{-- ========================================================= --}}
-{{-- SIDEBAR MOBILE / OFFCANVAS                                 --}}
-{{-- ========================================================= --}}
+{{-- ====================================================== --}}
+{{-- SIDEBAR MOBILE                                         --}}
+{{-- ====================================================== --}}
 
 <div
     class="offcanvas offcanvas-start"
@@ -247,10 +261,13 @@
     aria-labelledby="mobileMenuTitle"
 >
 
-    {{-- HEADER OFFCANVAS --}}
+    {{-- HEADER --}}
     <div class="offcanvas-header">
 
-        <strong id="mobileMenuTitle" class="brand">
+        <strong
+            id="mobileMenuTitle"
+            class="brand"
+        >
             Sabana<span>.</span>
         </strong>
 
@@ -264,7 +281,7 @@
     </div>
 
 
-    {{-- BODY OFFCANVAS --}}
+    {{-- BODY --}}
     <div class="offcanvas-body d-flex flex-column">
 
         {{-- MENU UTAMA --}}
@@ -275,16 +292,15 @@
         @foreach($sidebarItems as $item)
 
             @php
-                $active = $item['route'] === 'ingredients.index'
-                    ? request()->routeIs('ingredients.*')
-                        && !request()->routeIs('ingredients.history')
-                    : request()->routeIs($item['active']);
+                $active = $isSidebarActive($item);
             @endphp
 
             <a
                 href="{{ route($item['route']) }}"
                 class="side-link {{ $active ? 'active' : '' }}"
-                @if($active) aria-current="page" @endif
+                @if($active)
+                    aria-current="page"
+                @endif
             >
                 <i class="bi {{ $item['icon'] }}"></i>
                 <span>{{ $item['label'] }}</span>
@@ -303,15 +319,15 @@
             @foreach($adminItems as $item)
 
                 @php
-                    $active = request()->routeIs(
-                        $item['active']
-                    );
+                    $active = $isSidebarActive($item);
                 @endphp
 
                 <a
                     href="{{ route($item['route']) }}"
                     class="side-link {{ $active ? 'active' : '' }}"
-                    @if($active) aria-current="page" @endif
+                    @if($active)
+                        aria-current="page"
+                    @endif
                 >
                     <i class="bi {{ $item['icon'] }}"></i>
                     <span>{{ $item['label'] }}</span>
@@ -322,10 +338,11 @@
         @endif
 
 
-        {{-- INFORMASI USER DAN LOGOUT --}}
+        {{-- USER & LOGOUT --}}
         <div class="sidebar-bottom">
 
-            <div class="px-3 mb-3 d-flex align-items-center gap-2">
+            <div class="px-3 mb-3 d-flex
+                        align-items-center gap-2">
 
                 <div class="avatar">
                     {{ mb_strtoupper(mb_substr($sidebarUser->name, 0, 1)) }}
@@ -345,14 +362,16 @@
 
             </div>
 
-
-            {{-- LOGOUT --}}
-            <form method="POST" action="{{ route('logout') }}">
+            <form
+                method="POST"
+                action="{{ route('logout') }}"
+            >
                 @csrf
 
                 <button
+                    type="submit"
                     class="side-link logout-button"
-                    type="submit">
+                >
                     <i class="bi bi-box-arrow-right"></i>
                     <span>Keluar</span>
                 </button>

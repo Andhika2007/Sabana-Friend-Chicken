@@ -10,6 +10,7 @@ use App\Http\Controllers\IngredientController;
 use App\Http\Controllers\ProductionController;
 use App\Http\Controllers\RecipeController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\StaffController;
 
 /*
 |--------------------------------------------------------------------------
@@ -165,6 +166,37 @@ Route::middleware('auth')->group(function () {
     */
 
     Route::middleware('role:owner')->group(function () {
+
+
+/*
+|--------------------------------------------------------------------------
+| KELOLA KARYAWAN
+|--------------------------------------------------------------------------
+| Khusus Owner
+*/
+
+        Route::prefix('staff')
+            ->name('staff.')
+            ->group(function () {
+
+                // Daftar karyawan
+                Route::get('/', [StaffController::class, 'index'])
+                    ->name('index');
+
+                // Form edit karyawan
+                Route::get('/{staff}/edit', [StaffController::class, 'edit'])
+                    ->name('edit');
+
+                // Update karyawan
+                Route::put('/{staff}', [StaffController::class, 'update'])
+                    ->name('update');
+
+                // Hapus karyawan
+                Route::delete('/{staff}', [StaffController::class, 'destroy'])
+                    ->name('destroy');
+
+            });
+
 
         /*
         |--------------------------------------------------------------------------
