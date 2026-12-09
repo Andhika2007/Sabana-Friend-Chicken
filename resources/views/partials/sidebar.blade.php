@@ -37,6 +37,12 @@
             'active' => 'productions.*',
         ],
         [
+            'label' => 'Kasir / POS',
+            'route' => 'pos.index',
+            'icon' => 'bi-cart3',
+            'active' => 'pos.*',
+        ],
+        [
             'label' => 'Katalog Menu',
             'route' => 'menu',
             'icon' => 'bi-shop',

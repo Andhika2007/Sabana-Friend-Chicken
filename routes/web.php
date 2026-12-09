@@ -11,6 +11,7 @@ use App\Http\Controllers\ProductionController;
 use App\Http\Controllers\RecipeController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\StaffController;
+use App\Http\Controllers\PosController;
 
 /*
 |--------------------------------------------------------------------------
@@ -85,6 +86,42 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/dashboard', [DashboardController::class, 'index'])
             ->name('dashboard');
+
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | POINT OF SALE (POS)
+    |--------------------------------------------------------------------------
+    | OWNER & STAFF
+    */
+
+    Route::prefix('pos')
+        ->name('pos.')
+        ->group(function () {
+
+            // Halaman kasir
+            Route::get('/', [PosController::class, 'index'])
+                ->name('index');
+
+            // Tambah produk ke keranjang
+            Route::post('/add', [PosController::class, 'add'])
+                ->name('add');
+
+            // Ubah jumlah produk
+            Route::patch('/{product}/quantity', [PosController::class, 'update'])
+                ->name('update');
+
+            // Hapus satu produk
+            Route::delete('/{product}', [PosController::class, 'remove'])
+                ->name('remove');
+
+            // Kosongkan keranjang
+            Route::post('/clear', [PosController::class, 'clear'])
+                ->name('clear');
+
+        });
+
 
 
         /*
