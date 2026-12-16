@@ -145,10 +145,61 @@
                 <div class="alert alert-warning py-2 small">Ada item yang stoknya tidak mencukupi atau tidak aktif.</div>
             @endif
 
-            <button type="button" class="btn btn-secondary w-100 mt-2" disabled>
-                <i class="bi bi-credit-card me-1"></i> Lanjut Pembayaran (Tahap Berikutnya)
-            </button>
-            <p class="small text-muted mt-2 mb-0">Tahap ini belum menyimpan transaksi atau mengurangi stok. Pembayaran Cash dan QR Demo dibuat pada tahap berikutnya.</p>
+            {{-- POS Tahap 2: Pembayaran tunai --}}
+            <form method="POST" action="{{ route('pos.cash.store') }}" class="mt-3" id="pos-cash-form">
+                @csrf
+                <label for="amount_paid" class="form-label fw-semibold">Uang diterima (Cash)</label>
+                <div class="input-group mb-2">
+                    <span class="input-group-text">Rp</span>
+                    <input type="number" id="amount_paid" name="amount_paid"
+                        class="form-control" min="0" max="999999999" step="1"
+                        value="{{ old('amount_paid', $cartTotal) }}"
+                        @if($cartIsReady) required @else disabled @endif>
+                </div>
+                <div class="small text-muted mb-2">Kembalian: <strong id="cash-change">Rp 0</strong></div>
+                <button type="submit" id="cash-submit" class="btn btn-sabana w-100"
+                    @disabled(!$cartIsReady)>
+                    <i class="bi bi-cash-stack me-1"></i> Bayar Cash & Cetak Struk
+                </button>
+                <p class="small text-muted mt-2 mb-0">Stok baru berkurang ketika pembayaran berhasil disimpan.</p>
+            </form>
+
+            <form method="POST" action="{{ route('pos.midtrans.store') }}" class="mt-3">
+                @csrf
+
+                <button type="submit"
+                        class="btn btn-outline-danger w-100"
+                        @disabled(!$cartIsReady)
+                        onclick="return confirm('Lanjutkan pembayaran melalui Midtrans Sandbox?')">
+                    <i class="bi bi-credit-card me-1"></i>
+                    Bayar dengan Midtrans
+                </button>
+
+                <p class="small text-muted mt-2 mb-0">
+                    Pembayaran menggunakan Midtrans Sandbox. Tidak menggunakan uang sungguhan.
+                </p>
+            </form>
+
+            <a href="{{ route('pos.history') }}" class="btn btn-link w-100 mt-2">Riwayat Penjualan</a>
+            <script>
+            (() => {
+              const input = document.getElementById('amount_paid');
+              const out = document.getElementById('cash-change');
+              const form = document.getElementById('pos-cash-form');
+              const submit = document.getElementById('cash-submit');
+              const due = @json((int) $cartTotal);
+              const rupiah = n => 'Rp ' + new Intl.NumberFormat('id-ID').format(n);
+              function refresh() {
+                const paid = Number(input.value);
+                const valid = input.value !== '' && Number.isSafeInteger(paid) && paid >= due && paid <= 999999999;
+                out.textContent = valid ? rupiah(paid - due) : 'Rp 0';
+                submit.disabled = !valid || @json(!$cartIsReady);
+              }
+              input.addEventListener('input', refresh);
+              form.addEventListener('submit', () => { submit.disabled = true; });
+              refresh();
+            })();
+            </script>
         </div>
     </div>
 </div>

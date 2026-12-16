@@ -12,6 +12,30 @@ use App\Http\Controllers\RecipeController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\StaffController;
 use App\Http\Controllers\PosController;
+use App\Http\Controllers\CashCheckoutController;
+use App\Http\Controllers\QrDemoController;
+use App\Http\Controllers\SalesHistoryController;
+use App\Http\Controllers\MidtransSandboxController;
+use Illuminate\Support\Facades\Http;
+use App\Http\Controllers\SalesHistoryExportController;
+
+Route::get('/test-midtrans-connection', function () {
+    try {
+        $response = Http::timeout(30)
+            ->get('https://app.sandbox.midtrans.com');
+
+        return response()->json([
+            'success' => true,
+            'status' => $response->status(),
+            'message' => 'Koneksi berhasil.',
+        ]);
+    } catch (\Throwable $e) {
+        return response()->json([
+            'success' => false,
+            'error' => $e->getMessage(),
+        ], 500);
+    }
+});
 
 /*
 |--------------------------------------------------------------------------
@@ -52,8 +76,26 @@ Route::middleware('guest')->group(function () {
 
     Route::post('/login', [AuthController::class, 'authenticate'])
         ->name('login.authenticate');
-
 });
+
+
+// Halaman konfirmasi simulasi QR
+Route::get('/pos/qr/scan/{token}', [
+    QrDemoController::class,
+    'scan'
+])
+    ->where('token', '[a-f0-9]{64}')
+    ->name('pos.qr.scan');
+
+// Proses konfirmasi QR Demo
+Route::post('/pos/qr/scan/{token}/confirm', [
+    QrDemoController::class,
+    'confirm'
+])
+    ->where('token', '[a-f0-9]{64}')
+    ->middleware('throttle:10,1')
+    ->name('pos.qr.confirm');
+
 
 
 /*
@@ -88,39 +130,117 @@ Route::middleware('auth')->group(function () {
             ->name('dashboard');
 
 
+        Route::post('/pos/midtrans', [
+            MidtransSandboxController::class,
+            'store'
+        ])->name('pos.midtrans.store');
 
-    /*
+        Route::get('/pos/midtrans/{transaction}', [
+            MidtransSandboxController::class,
+            'show'
+        ])
+            ->whereNumber('transaction')
+            ->name('pos.midtrans.show');
+
+        Route::post('/pos/midtrans/{transaction}/check', [
+            MidtransSandboxController::class,
+            'check'
+        ])
+            ->whereNumber('transaction')
+            ->middleware('throttle:10,1')
+            ->name('pos.midtrans.check');
+
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | POS TAHAP 3 - QR DEMO & RIWAYAT
+        |--------------------------------------------------------------------------
+        */
+
+        // Membuat pembayaran QR Demo
+        Route::post('/pos/qr', [
+            QrDemoController::class,
+            'store'
+        ])->name('pos.qr.store');
+
+        // Menampilkan QR di halaman kasir
+        Route::get('/pos/qr/pending/{transaction}', [
+            QrDemoController::class,
+            'pending'
+        ])
+            ->whereNumber('transaction')
+            ->name('pos.qr.pending');
+
+        // Riwayat transaksi
+        Route::get('/pos/history', [
+            SalesHistoryController::class,
+            'index'
+        ])->name('pos.history');
+
+        // Download laporan penjualan Excel
+        Route::get('/pos/history/export', [
+            SalesHistoryExportController::class,
+            'export'
+        ])->name('pos.history.export');
+
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | POS TAHAP 2 - PEMBAYARAN CASH
+        |--------------------------------------------------------------------------
+        | OWNER & STAFF
+        */
+
+        // Proses pembayaran tunai
+        Route::post('/pos/cash', [
+            CashCheckoutController::class,
+            'store'
+        ])->name('pos.cash.store');
+
+        // Tampilkan struk pembayaran
+        Route::get('/pos/receipt/{transaction}', [
+            CashCheckoutController::class,
+            'receipt'
+        ])
+            ->whereNumber('transaction')
+            ->name('pos.receipt');
+
+
+
+
+        /*
     |--------------------------------------------------------------------------
     | POINT OF SALE (POS)
     |--------------------------------------------------------------------------
     | OWNER & STAFF
     */
 
-    Route::prefix('pos')
-        ->name('pos.')
-        ->group(function () {
+        Route::prefix('pos')
+            ->name('pos.')
+            ->group(function () {
 
-            // Halaman kasir
-            Route::get('/', [PosController::class, 'index'])
-                ->name('index');
+                // Halaman kasir
+                Route::get('/', [PosController::class, 'index'])
+                    ->name('index');
 
-            // Tambah produk ke keranjang
-            Route::post('/add', [PosController::class, 'add'])
-                ->name('add');
+                // Tambah produk ke keranjang
+                Route::post('/add', [PosController::class, 'add'])
+                    ->name('add');
 
-            // Ubah jumlah produk
-            Route::patch('/{product}/quantity', [PosController::class, 'update'])
-                ->name('update');
+                // Ubah jumlah produk
+                Route::patch('/{product}/quantity', [PosController::class, 'update'])
+                    ->name('update');
 
-            // Hapus satu produk
-            Route::delete('/{product}', [PosController::class, 'remove'])
-                ->name('remove');
+                // Hapus satu produk
+                Route::delete('/{product}', [PosController::class, 'remove'])
+                    ->name('remove');
 
-            // Kosongkan keranjang
-            Route::post('/clear', [PosController::class, 'clear'])
-                ->name('clear');
-
-        });
+                // Kosongkan keranjang
+                Route::post('/clear', [PosController::class, 'clear'])
+                    ->name('clear');
+            });
 
 
 
@@ -160,7 +280,6 @@ Route::middleware('auth')->group(function () {
                 // Detail bahan baku
                 Route::get('/{ingredient}', [IngredientController::class, 'show'])
                     ->name('show');
-
             });
 
 
@@ -190,9 +309,7 @@ Route::middleware('auth')->group(function () {
                 // Detail produksi
                 Route::get('/{production}', [ProductionController::class, 'show'])
                     ->name('show');
-
             });
-
     });
 
 
@@ -205,7 +322,7 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:owner')->group(function () {
 
 
-/*
+        /*
 |--------------------------------------------------------------------------
 | KELOLA KARYAWAN
 |--------------------------------------------------------------------------
@@ -231,7 +348,6 @@ Route::middleware('auth')->group(function () {
                 // Hapus karyawan
                 Route::delete('/{staff}', [StaffController::class, 'destroy'])
                     ->name('destroy');
-
             });
 
 
@@ -277,7 +393,6 @@ Route::middleware('auth')->group(function () {
                 // Hapus bahan baku
                 Route::delete('/{ingredient}', [IngredientController::class, 'destroy'])
                     ->name('destroy');
-
             });
 
 
@@ -303,7 +418,6 @@ Route::middleware('auth')->group(function () {
                 // Update resep
                 Route::put('/{product}', [RecipeController::class, 'update'])
                     ->name('update');
-
             });
 
 
@@ -324,7 +438,10 @@ Route::middleware('auth')->group(function () {
 
         Route::resource('products', ProductController::class)
             ->except(['show']);
-
     });
-
 });
+
+Route::post('/midtrans/sandbox/notification', [
+    MidtransSandboxController::class,
+    'notification'
+])->name('midtrans.sandbox.notification');
