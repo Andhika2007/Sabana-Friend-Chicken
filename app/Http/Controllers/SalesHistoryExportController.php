@@ -5,9 +5,38 @@ namespace App\Http\Controllers;
 use App\Exports\SalesHistoryExport;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
+use Barryvdh\DomPDF\Facade\Pdf;
+use App\Queries\SalesHistoryQuery;
+use Carbon\Carbon;
 
 class SalesHistoryExportController extends Controller
 {
+    public function exportPdf(Request $request)
+        {
+            $filters = $request->except('page');
+
+            $sales = SalesHistoryQuery::build($filters)
+                ->orderByDesc('t.id')
+                ->get();
+
+            $totalSales = $sales
+                ->where('status', 'completed')
+                ->sum('total_price');
+
+            $pdf = Pdf::loadView('pos.history-pdf', [
+                'sales' => $sales,
+                'totalSales' => $totalSales,
+                'filters' => $filters,
+                'printedAt' => Carbon::now(),
+            ]);
+
+            $pdf->setPaper('a4', 'landscape');
+
+            return $pdf->download(
+                'Laporan_Penjualan_' . now()->format('Ymd_His') . '.pdf'
+            );
+        }
+
     public function export(Request $request)
     {
         $data = $request->validate([

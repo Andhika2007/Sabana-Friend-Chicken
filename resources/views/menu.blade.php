@@ -1,969 +1,1373 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#b83e43">
+    <meta name="description" content="Jelajahi daftar menu Sabana Fried Chicken. Cari produk, pilih kategori, urutkan harga, dan simpan menu favorit Anda.">
+    <title>Menu Sabana Fried Chicken</title>
 
-    <title>Menu - Sabana Fried Chicken</title>
-
-    <!-- Bootstrap 5 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-
-    <!-- Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
-          rel="stylesheet">
-
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-          rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
 
     <style>
         :root {
-            --sabana-red: #D35A5A;
-            --sabana-red-dark: #B34545;
-            --sabana-cream: #FDF8F5;
-            --sabana-dark: #333333;
-            --sabana-yellow: #F7D060;
+            --brand: #c94f54;
+            --brand-dark: #a9363d;
+            --brand-deep: #792b31;
+            --cream: #fff9f3;
+            --cream-2: #fff0e8;
+            --ink: #292322;
+            --muted: #746a67;
+            --line: #f0e4df;
+            --yellow: #f7d36d;
+            --white: #fff;
+            --shadow: 0 18px 50px rgba(83, 42, 37, .09);
+            --radius-lg: 28px;
         }
 
-        * {
-            box-sizing: border-box;
+        * { box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--sabana-cream);
-            color: var(--sabana-dark);
+            margin: 0;
+            color: var(--ink);
+            background: var(--cream);
+            font-family: "DM Sans", sans-serif;
+            line-height: 1.65;
+            overflow-x: hidden;
         }
 
-        /* NAVBAR */
+        h1, h2, h3, h4, h5, .navbar-brand {
+            font-family: "Plus Jakarta Sans", sans-serif;
+        }
 
-        .navbar {
-            background-color: var(--sabana-cream);
-            padding: 15px 0;
+        a { text-decoration: none; }
+        button, input, select { font: inherit; }
+
+        .skip-link {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            z-index: 2000;
+            padding: 10px 16px;
+            color: #fff;
+            background: var(--brand-deep);
+            border-radius: 10px;
+            transform: translateY(-150%);
+        }
+
+        .skip-link:focus { transform: translateY(0); }
+
+        .announcement {
+            padding: 8px 16px;
+            color: #fff;
+            background: var(--brand-deep);
+            text-align: center;
+            font-size: .77rem;
+            letter-spacing: .02em;
+        }
+
+        .announcement a {
+            margin-left: 5px;
+            color: var(--yellow);
+            font-weight: 800;
+        }
+
+        .site-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            padding: 13px 0;
+            background: rgba(255, 249, 243, .95);
+            border-bottom: 1px solid rgba(201, 79, 84, .08);
+            backdrop-filter: blur(14px);
+            transition: box-shadow .25s ease, background .25s ease;
+        }
+
+        .site-navbar.is-scrolled {
+            background: rgba(255, 249, 243, .98);
+            box-shadow: 0 8px 28px rgba(54, 31, 28, .08);
         }
 
         .navbar-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--brand-dark) !important;
+            font-size: 1.65rem;
             font-weight: 800;
-            font-size: 1.8rem;
-            color: var(--sabana-red) !important;
+            letter-spacing: -1.2px;
         }
 
-        .nav-link {
-            color: var(--sabana-dark) !important;
-            font-weight: 600;
-            font-size: 0.85rem;
-            margin: 0 12px;
-            text-transform: uppercase;
+        .brand-mark {
+            display: inline-grid;
+            width: 37px;
+            height: 37px;
+            place-items: center;
+            color: #fff;
+            background: var(--brand);
+            border-radius: 12px 12px 12px 4px;
+            font-size: 1.1rem;
+            transform: rotate(-5deg);
         }
 
-        .nav-link:hover,
-        .nav-link.active {
-            color: var(--sabana-red) !important;
+        .brand-dot { color: var(--ink); }
+        .navbar-nav { gap: 5px; }
+
+        .navbar-nav .nav-link {
+            padding: 9px 13px !important;
+            color: #514644;
+            border-radius: 999px;
+            font-size: .84rem;
+            font-weight: 700;
+            transition: color .2s ease, background .2s ease;
         }
 
-        .btn-login {
-            background-color: var(--sabana-red);
-            color: white;
-            border-radius: 20px;
-            padding: 8px 25px;
-            font-weight: 600;
-            font-size: 0.85rem;
-            border: none;
-            text-decoration: none;
-            transition: 0.3s;
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link:focus-visible,
+        .navbar-nav .nav-link.active {
+            color: var(--brand-dark);
+            background: var(--cream-2);
         }
 
-        .btn-login:hover {
-            background-color: var(--sabana-red-dark);
-            color: white;
+        .btn-brand,
+        .btn-outline-brand {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 45px;
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-size: .86rem;
+            font-weight: 800;
+            transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
         }
 
-        /* HERO */
+        .btn-brand {
+            color: #fff;
+            background: var(--brand);
+            border: 1px solid var(--brand);
+            box-shadow: 0 8px 20px rgba(201, 79, 84, .18);
+        }
+
+        .btn-brand:hover,
+        .btn-brand:focus-visible {
+            color: #fff;
+            background: var(--brand-dark);
+            border-color: var(--brand-dark);
+            box-shadow: 0 12px 24px rgba(201, 79, 84, .23);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-brand {
+            color: var(--brand-dark);
+            background: transparent;
+            border: 1.5px solid rgba(169, 54, 61, .35);
+        }
+
+        .btn-outline-brand:hover,
+        .btn-outline-brand:focus-visible {
+            color: #fff;
+            background: var(--brand-dark);
+            border-color: var(--brand-dark);
+            transform: translateY(-2px);
+        }
+
+        .hero-wrap { padding: 28px 0 54px; }
 
         .menu-hero {
-            background-color: var(--sabana-red);
-            border-radius: 30px;
-            padding: 65px 30px;
-            color: white;
             position: relative;
+            isolation: isolate;
             overflow: hidden;
+            padding: clamp(34px, 6vw, 70px);
+            color: #fff;
+            background:
+                radial-gradient(circle at 88% 12%, rgba(255, 220, 164, .18), transparent 25%),
+                linear-gradient(125deg, #8f3037 0%, #bd454b 53%, #d76562 100%);
+            border-radius: 34px;
+            box-shadow: 0 24px 60px rgba(122, 43, 49, .17);
         }
 
-        .hero-title {
-            font-size: clamp(2rem, 5vw, 3.5rem);
-            font-weight: 800;
-            line-height: 1.2;
-        }
-
-        .hero-subtitle {
-            font-size: 1rem;
-            opacity: 0.9;
-            max-width: 550px;
-        }
-
-        .hero-icon {
-            font-size: 9rem;
-            color: rgba(255,255,255,0.2);
-        }
-
-        .hero-decoration {
+        .menu-hero::before,
+        .menu-hero::after {
             position: absolute;
-            bottom: -35px;
-            right: 20px;
-            font-size: 9rem;
-            font-weight: 800;
-            opacity: 0.05;
+            z-index: -1;
+            border: 1px solid rgba(255, 255, 255, .14);
+            border-radius: 50%;
+            content: "";
             pointer-events: none;
         }
 
-        /* MENU SECTION */
+        .menu-hero::before {
+            top: -190px;
+            right: -140px;
+            width: 430px;
+            height: 430px;
+        }
+
+        .menu-hero::after {
+            right: -75px;
+            bottom: -190px;
+            width: 300px;
+            height: 300px;
+        }
+
+        .hero-copy { position: relative; z-index: 1; }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+            color: var(--brand-dark);
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            width: 25px;
+            height: 2px;
+            background: currentColor;
+            content: "";
+        }
+
+        .menu-hero .eyebrow { color: var(--yellow); }
+
+        .hero-title {
+            max-width: 620px;
+            margin: 0 0 17px;
+            color: #fff;
+            font-size: clamp(2.35rem, 5vw, 4.25rem);
+            font-weight: 800;
+            letter-spacing: -.055em;
+            line-height: 1.08;
+        }
+
+        .hero-title span { color: var(--yellow); }
+
+        .hero-subtitle {
+            max-width: 530px;
+            margin: 0 0 25px;
+            color: rgba(255, 255, 255, .86);
+            font-size: 1rem;
+            line-height: 1.85;
+        }
+
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+
+        .menu-hero .btn-brand {
+            color: var(--brand-deep);
+            background: var(--yellow);
+            border-color: var(--yellow);
+            box-shadow: 0 8px 20px rgba(44, 20, 20, .12);
+        }
+
+        .menu-hero .btn-brand:hover {
+            color: var(--brand-deep);
+            background: #ffe08a;
+            border-color: #ffe08a;
+        }
+
+        .menu-hero .btn-outline-brand {
+            color: #fff;
+            border-color: rgba(255, 255, 255, .5);
+        }
+
+        .menu-hero .btn-outline-brand:hover {
+            color: var(--brand-deep);
+            background: #fff;
+            border-color: #fff;
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            min-height: 360px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image-frame {
+            width: min(100%, 370px);
+            aspect-ratio: 1;
+            padding: 11px;
+            background: rgba(255, 255, 255, .18);
+            border: 1px solid rgba(255, 255, 255, .38);
+            border-radius: 50%;
+            box-shadow: 0 22px 55px rgba(52, 17, 20, .2);
+            transform: rotate(4deg);
+        }
+
+        .hero-image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: 7px solid rgba(255, 255, 255, .92);
+            border-radius: 50%;
+            transform: rotate(-4deg);
+        }
+
+        .hero-note {
+            position: absolute;
+            top: 35px;
+            left: 0;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 11px 15px;
+            color: var(--ink);
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 12px 28px rgba(42, 19, 19, .15);
+            font-size: .74rem;
+            font-weight: 800;
+            transform: rotate(-5deg);
+        }
+
+        .hero-note i { color: var(--brand); font-size: 1.1rem; }
+
+        .hero-sticker {
+            position: absolute;
+            right: 0;
+            bottom: 24px;
+            display: grid;
+            width: 105px;
+            height: 105px;
+            place-content: center;
+            color: var(--brand-deep);
+            background: var(--yellow);
+            border: 6px solid rgba(255, 255, 255, .92);
+            border-radius: 50%;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(42, 19, 19, .2);
+            transform: rotate(8deg);
+        }
+
+        .hero-sticker strong {
+            display: block;
+            font-family: "Plus Jakarta Sans", sans-serif;
+            font-size: 1.22rem;
+            line-height: 1.1;
+        }
+
+        .hero-sticker span {
+            display: block;
+            margin-top: 4px;
+            font-size: .58rem;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
 
         .menu-section {
-            background: white;
-            border-radius: 35px 35px 0 0;
-            margin-top: -25px;
-            position: relative;
-            padding: 60px 0;
-            z-index: 2;
+            padding: 70px 0 78px;
+            background: #fff;
+            border-radius: 32px 32px 0 0;
         }
 
-        .section-title {
-            font-size: 2rem;
+        .section-heading {
+            max-width: 680px;
+            margin: 0 auto 34px;
+            text-align: center;
+        }
+
+        .section-heading .eyebrow { margin-bottom: 10px; }
+
+        .section-heading h2 {
+            margin: 0 0 12px;
+            color: var(--brand-deep);
+            font-size: clamp(1.8rem, 3.5vw, 2.55rem);
             font-weight: 800;
-            color: var(--sabana-red-dark);
+            letter-spacing: -.045em;
+            line-height: 1.2;
         }
 
-        /* SEARCH */
+        .section-heading p {
+            margin: 0;
+            color: var(--muted);
+            font-size: .93rem;
+            line-height: 1.85;
+        }
+
+        .menu-controls {
+            margin-bottom: 28px;
+            padding: 22px;
+            background: var(--cream);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+        }
 
         .search-box {
             position: relative;
-            max-width: 550px;
-            margin: auto;
+            width: min(100%, 520px);
+            margin: 0 auto 20px;
+        }
+
+        .search-box > i {
+            position: absolute;
+            top: 50%;
+            left: 17px;
+            color: var(--brand);
+            font-size: 1rem;
+            transform: translateY(-50%);
+            pointer-events: none;
         }
 
         .search-box input {
-            border-radius: 50px;
-            padding: 15px 50px;
-            border: 1px solid #eee;
-            background-color: #fff;
+            width: 100%;
+            min-height: 49px;
+            padding: 11px 48px 11px 45px;
+            color: var(--ink);
+            background: #fff;
+            border: 1px solid #eadbd5;
+            border-radius: 999px;
+            outline: none;
+            font-size: .86rem;
         }
 
         .search-box input:focus {
-            border-color: var(--sabana-red);
-            box-shadow: 0 0 0 3px rgba(211,90,90,0.1);
+            border-color: var(--brand);
+            box-shadow: 0 0 0 3px rgba(201, 79, 84, .12);
         }
 
-        .search-box i {
+        .search-clear {
             position: absolute;
-            left: 20px;
             top: 50%;
+            right: 9px;
+            display: grid;
+            width: 33px;
+            height: 33px;
+            place-items: center;
+            color: #766a66;
+            background: transparent;
+            border: 0;
+            border-radius: 50%;
             transform: translateY(-50%);
-            color: var(--sabana-red);
         }
 
-        /* CATEGORY FILTER */
+        .search-clear:hover { color: var(--brand-dark); background: var(--cream-2); }
 
         .category-filter {
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 12px;
-            margin: 35px 0;
+            gap: 9px;
         }
 
         .category-btn {
-            background: white;
-            border: 1px solid #eee;
-            border-radius: 50px;
-            padding: 11px 23px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--sabana-dark);
-            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 39px;
+            padding: 8px 15px;
+            color: #6d5e5b;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            font-size: .78rem;
+            font-weight: 800;
+            transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease;
         }
 
         .category-btn:hover,
-        .category-btn.active {
-            background: var(--sabana-red);
-            border-color: var(--sabana-red);
-            color: white;
+        .category-btn.is-active,
+        .category-btn[aria-pressed="true"] {
+            color: #fff;
+            background: var(--brand);
+            border-color: var(--brand);
         }
 
-        /* CATEGORY TITLE */
+        .category-btn:active { transform: scale(.97); }
+
+        .menu-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-bottom: 28px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .menu-count {
+            color: var(--muted);
+            font-size: .82rem;
+        }
+
+        .menu-count strong { color: var(--brand-dark); }
+
+        .toolbar-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .sort-select {
+            min-width: 175px;
+            min-height: 40px;
+            padding: 7px 35px 7px 12px;
+            color: #554946;
+            background-color: #fff;
+            border: 1px solid #eadbd5;
+            border-radius: 12px;
+            font-size: .78rem;
+        }
+
+        .sort-select:focus {
+            border-color: var(--brand);
+            box-shadow: 0 0 0 3px rgba(201, 79, 84, .12);
+        }
+
+        .reset-btn {
+            min-height: 39px;
+            padding: 7px 13px;
+            color: #6d5e5b;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            font-size: .76rem;
+            font-weight: 800;
+        }
+
+        .reset-btn:hover { color: var(--brand-dark); background: var(--cream-2); }
+
+        .category-section { margin-bottom: 48px; }
+        .category-section:last-child { margin-bottom: 0; }
+
+        .category-heading-row {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 21px;
+        }
 
         .category-heading {
-            font-size: 1.5rem;
+            margin: 0;
+            color: var(--brand-deep);
+            font-size: 1.35rem;
             font-weight: 800;
-            color: var(--sabana-red-dark);
+            letter-spacing: -.035em;
         }
 
         .category-line {
-            width: 55px;
+            width: 48px;
             height: 4px;
-            background-color: var(--sabana-yellow);
-            border-radius: 10px;
-            margin-top: 10px;
+            margin-top: 9px;
+            background: var(--yellow);
+            border-radius: 99px;
         }
 
-        /* PRODUCT CARD */
+        .category-description {
+            margin: 9px 0 0;
+            color: var(--muted);
+            font-size: .79rem;
+        }
+
+        .category-total {
+            color: #8a7b76;
+            font-size: .74rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .product-item[hidden],
+        .category-section[hidden],
+        [hidden] { display: none !important; }
 
         .food-card {
-            background: white;
-            border: 1px solid #f1eeee;
-            border-radius: 22px;
-            overflow: hidden;
             height: 100%;
-            transition: 0.3s;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid #f1e9e5;
+            border-radius: 21px;
+            box-shadow: 0 8px 24px rgba(64, 35, 30, .045);
+            transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
         }
 
         .food-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 12px 25px rgba(211,90,90,0.12);
+            border-color: #e9c7c4;
+            box-shadow: var(--shadow);
+            transform: translateY(-5px);
         }
 
         .food-image-wrapper {
             position: relative;
-            background: #FFF0F0;
-            height: 195px;
             overflow: hidden;
+            aspect-ratio: 1.38 / 1;
+            background: var(--cream-2);
         }
 
         .food-image {
+            display: block;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: 0.4s;
+            transition: transform .45s ease;
         }
 
-        .food-card:hover .food-image {
-            transform: scale(1.05);
-        }
+        .food-card:hover .food-image { transform: scale(1.055); }
 
-        .food-placeholder {
+        .image-fallback {
+            display: grid;
             width: 100%;
             height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--sabana-red);
-            font-size: 4.5rem;
+            place-items: center;
+            color: var(--brand);
+            background:
+                radial-gradient(circle at 30% 20%, rgba(255,255,255,.9), transparent 34%),
+                var(--cream-2);
+            font-size: 3.4rem;
         }
 
         .food-badge {
             position: absolute;
             top: 12px;
             left: 12px;
-            background: white;
-            color: var(--sabana-red-dark);
-            padding: 6px 12px;
-            border-radius: 30px;
-            font-size: 0.7rem;
-            font-weight: 700;
-            max-width: calc(100% - 24px);
+            max-width: calc(100% - 62px);
+            overflow: hidden;
+            padding: 6px 10px;
+            color: var(--brand-deep);
+            background: rgba(255, 255, 255, .94);
+            border-radius: 999px;
+            font-size: .65rem;
+            font-weight: 800;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
+        .favorite-btn {
+            position: absolute;
+            top: 11px;
+            right: 11px;
+            z-index: 2;
+            display: grid;
+            width: 36px;
+            height: 36px;
+            place-items: center;
+            color: var(--brand-dark);
+            background: #fff;
+            border: 0;
+            border-radius: 50%;
+            box-shadow: 0 3px 12px rgba(0,0,0,.12);
+            transition: color .2s ease, background .2s ease, transform .2s ease;
+        }
+
+        .favorite-btn:hover,
+        .favorite-btn.is-favorite {
+            color: #fff;
+            background: var(--brand-dark);
+        }
+
+        .favorite-btn:active { transform: scale(.94); }
+
         .food-card-body {
-            padding: 20px;
             display: flex;
+            min-height: 190px;
             flex-direction: column;
-            height: calc(100% - 195px);
+            padding: 17px;
         }
 
         .food-title {
-            font-size: 1.05rem;
-            font-weight: 700;
-            margin-bottom: 8px;
+            margin: 0 0 7px;
+            color: var(--ink);
+            font-size: .96rem;
+            font-weight: 800;
+            letter-spacing: -.02em;
+            line-height: 1.4;
         }
 
         .food-description {
-            font-size: 0.78rem;
-            color: #888;
-            line-height: 1.7;
-            min-height: 40px;
-        }
-
-        .food-price {
-            font-weight: 800;
-            font-size: 1.15rem;
-            color: var(--sabana-red);
+            display: -webkit-box;
+            min-height: 42px;
+            margin: 0 0 15px;
+            overflow: hidden;
+            color: var(--muted);
+            font-size: .75rem;
+            line-height: 1.65;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
         }
 
         .food-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
             margin-top: auto;
-            padding-top: 15px;
-            border-top: 1px solid #f2f2f2;
+            padding-top: 13px;
+            border-top: 1px solid #f2eeee;
         }
 
-        .food-status {
-            font-size: 0.72rem;
-            color: #198754;
-            font-weight: 600;
+        .food-price {
+            color: var(--brand-dark);
+            font-size: .96rem;
+            font-weight: 800;
+            white-space: nowrap;
         }
 
-        /* EMPTY STATE */
+        .detail-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 35px;
+            padding: 7px 11px;
+            color: var(--brand-dark);
+            background: var(--cream-2);
+            border: 1px solid #f1dada;
+            border-radius: 999px;
+            font-size: .7rem;
+            font-weight: 800;
+            white-space: nowrap;
+            transition: color .2s ease, background .2s ease, border-color .2s ease;
+        }
+
+        .detail-btn:hover {
+            color: #fff;
+            background: var(--brand-dark);
+            border-color: var(--brand-dark);
+        }
 
         .empty-state {
-            padding: 60px 20px;
+            padding: 55px 20px;
+            color: var(--muted);
+            background: var(--cream);
+            border: 1px dashed #e7cbc5;
+            border-radius: 22px;
             text-align: center;
-            color: #999;
         }
 
-        .empty-state i {
-            font-size: 4rem;
-            color: var(--sabana-red);
+        .empty-state > i {
+            display: block;
+            margin-bottom: 12px;
+            color: var(--brand);
+            font-size: 2.7rem;
         }
 
-        /* FOOTER */
+        .empty-state h3 {
+            margin-bottom: 7px;
+            color: var(--brand-deep);
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
 
-        footer {
-            background-color: var(--sabana-red-dark);
-            color: white;
-            padding: 45px 0 20px;
-            font-size: 0.85rem;
+        .empty-state p {
+            margin: 0;
+            font-size: .82rem;
+        }
+
+        .site-footer {
+            padding: 52px 0 20px;
+            color: rgba(255, 255, 255, .78);
+            background: #722a30;
+        }
+
+        .footer-brand {
+            display: inline-block;
+            margin-bottom: 13px;
+            color: #fff;
+            font-family: "Plus Jakarta Sans", sans-serif;
+            font-size: 1.65rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .footer-brand span { color: var(--yellow); }
+
+        .footer-copy {
+            max-width: 360px;
+            color: rgba(255, 255, 255, .68);
+            font-size: .81rem;
+            line-height: 1.8;
         }
 
         .footer-title {
-            font-size: 1rem;
-            font-weight: 700;
             margin-bottom: 15px;
+            color: #fff;
+            font-size: .9rem;
+            font-weight: 800;
         }
 
         .footer-link {
-            color: rgba(255,255,255,0.7);
-            text-decoration: none;
             display: block;
-            margin-bottom: 8px;
+            width: fit-content;
+            margin-bottom: 9px;
+            color: rgba(255, 255, 255, .7);
+            font-size: .79rem;
+            transition: color .2s ease;
         }
 
-        .footer-link:hover {
-            color: white;
+        .footer-link:hover { color: var(--yellow); }
+
+        .footer-address {
+            color: rgba(255, 255, 255, .7);
+            font-size: .78rem;
+            line-height: 1.8;
         }
 
-        /* RESPONSIVE */
-
-        @media (max-width: 768px) {
-            .menu-hero {
-                padding: 45px 25px;
-            }
-
-            .hero-icon {
-                font-size: 5rem;
-            }
-
-            .section-title {
-                font-size: 1.6rem;
-            }
-
-            .food-image-wrapper {
-                height: 160px;
-            }
-
-            .food-card-body {
-                padding: 15px;
-                height: calc(100% - 160px);
-            }
-
-            .food-title {
-                font-size: 0.9rem;
-            }
-
-            .food-price {
-                font-size: 1rem;
-            }
-
-            .category-btn {
-                padding: 9px 15px;
-                font-size: 0.75rem;
-            }
+        .footer-bottom {
+            margin-top: 30px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, .15);
+            color: rgba(255, 255, 255, .55);
+            text-align: center;
+            font-size: .71rem;
         }
 
-        /* INTERACTIVE MENU */
-        html { scroll-behavior: smooth; }
-        .navbar { position: sticky; top: 0; z-index: 1030; transition: box-shadow .25s; }
-        .navbar.is-scrolled { box-shadow: 0 5px 24px rgba(80, 30, 30, .10); }
-        .search-clear { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: #777; border-radius: 50%; width: 34px; height: 34px; }
-        .search-clear i { position: static; transform: none; color: inherit; }
-        .search-clear:hover { background: #fff0f0; color: var(--sabana-red-dark); }
-        .menu-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid #f2eeee; padding-bottom: 18px; margin-bottom: 30px; }
-        .menu-toolbar .form-select { width: auto; min-width: 175px; font-size: .85rem; border-radius: 12px; border-color: #e9dddd; }
-        .menu-toolbar .form-select:focus { border-color: var(--sabana-red); box-shadow: 0 0 0 3px #d35a5a20; }
-        .menu-count { color: #6d6666; font-size: .85rem; }
-        .menu-count strong { color: var(--sabana-red-dark); }
-        .category-btn:active, .detail-btn:active, .favorite-btn:active { scale: .96; }
-        .favorite-btn { position: absolute; right: 12px; top: 12px; z-index: 1; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #fff; color: var(--sabana-red-dark); display: grid; place-items: center; box-shadow: 0 3px 12px #0001; transition: background .2s, color .2s, scale .2s; }
-        .favorite-btn:hover, .favorite-btn.is-favorite { background: var(--sabana-red-dark); color: #fff; }
-        .food-badge { max-width: calc(100% - 65px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .detail-btn { background: #fff1f1; color: var(--sabana-red-dark); border: 1px solid #f1dada; font-weight: 600; font-size: .78rem; border-radius: 12px; padding: 9px 10px; width: 100%; transition: .2s; }
-        .detail-btn:hover { background: var(--sabana-red-dark); color: white; border-color: var(--sabana-red-dark); }
-        .product-item.reveal { animation: cardReveal .38s ease both; }
-        @keyframes cardReveal { from { opacity: 0; transform: translateY(13px); } to { opacity: 1; transform: translateY(0); } }
-        .hero-icon { animation: heroFloat 4s ease-in-out infinite; }
-        @keyframes heroFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
-        .product-modal .modal-content { border: 0; border-radius: 24px; overflow: hidden; }
-        .modal-product-media { height: 260px; background: #fff0f0; position: relative; }
-        .modal-product-media img { width: 100%; height: 100%; object-fit: cover; }
-        .modal-description { white-space: pre-wrap; overflow-wrap: anywhere; }
-        .back-to-top { position: fixed; right: 22px; bottom: 24px; z-index: 1025; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--sabana-red-dark); color: white; box-shadow: 0 6px 20px #78333340; opacity: 0; visibility: hidden; transform: translateY(12px); transition: .25s; }
-        .back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
-        .back-to-top:hover { background: #963737; }
-        .toast-container { bottom: 82px !important; }
-        button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid var(--sabana-red-dark); outline-offset: 3px; }
-        @media (max-width: 576px) {
-            .menu-toolbar { align-items: stretch; }
-            .menu-toolbar > .d-flex { width: 100%; flex-wrap: wrap; }
-            .menu-toolbar .form-select { flex: 1; min-width: 130px; }
-            .category-filter { gap: 8px; }
-            .modal-product-media { height: 210px; }
-            .food-badge { font-size: .63rem; padding: 5px 8px; }
+        .product-modal .modal-content {
+            overflow: hidden;
+            border: 0;
+            border-radius: 23px;
+            box-shadow: var(--shadow);
         }
+
+        .product-modal .modal-header { border: 0; }
+
+        .modal-product-media {
+            position: relative;
+            height: 260px;
+            overflow: hidden;
+            background: var(--cream-2);
+        }
+
+        .modal-product-media img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-product-media .image-fallback {
+            position: absolute;
+            inset: 0;
+            font-size: 4rem;
+        }
+
+        .modal-product-content { padding: 23px; }
+
+        .modal-category {
+            display: inline-block;
+            margin-bottom: 7px;
+            color: var(--brand-dark);
+            font-size: .72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+        }
+
+        .modal-product-title {
+            margin: 0 0 9px;
+            color: var(--brand-deep);
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .modal-description {
+            margin-bottom: 16px;
+            color: var(--muted);
+            font-size: .85rem;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .modal-product-price {
+            color: var(--brand-dark);
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .modal-favorite {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 17px;
+            padding: 9px 14px;
+            color: var(--brand-dark);
+            background: var(--cream-2);
+            border: 1px solid #f1dada;
+            border-radius: 999px;
+            font-size: .78rem;
+            font-weight: 800;
+        }
+
+        .modal-favorite:hover,
+        .modal-favorite.is-favorite {
+            color: #fff;
+            background: var(--brand-dark);
+            border-color: var(--brand-dark);
+        }
+
+        .toast-container { z-index: 1080; bottom: 78px !important; }
+
+        .back-to-top {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 1025;
+            display: grid;
+            width: 47px;
+            height: 47px;
+            place-items: center;
+            color: #fff;
+            background: var(--brand-dark);
+            border: 0;
+            border-radius: 50%;
+            box-shadow: 0 8px 22px rgba(92, 35, 39, .25);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: opacity .2s ease, visibility .2s ease, transform .2s ease;
+        }
+
+        .back-to-top.is-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover { background: var(--brand-deep); }
+
+        :focus-visible {
+            outline: 3px solid rgba(247, 211, 109, .95);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 991.98px) {
+            .site-navbar { padding: 10px 0; }
+            .navbar-collapse { padding: 14px 0 5px; }
+            .navbar-nav { gap: 2px; }
+            .navbar-nav .nav-link { padding: 10px 12px !important; }
+            .navbar-action { margin-top: 10px; }
+            .hero-visual { min-height: 315px; }
+            .hero-image-frame { width: min(78%, 330px); }
+            .hero-note { left: 3%; top: 18px; }
+            .hero-sticker { right: 4%; bottom: 10px; }
+        }
+
+        @media (max-width: 767.98px) {
+            html { scroll-padding-top: 82px; }
+            .announcement { font-size: .69rem; }
+            .hero-wrap { padding: 16px 0 34px; }
+            .menu-hero { padding: 34px 23px 25px; border-radius: 25px; }
+            .hero-title { font-size: clamp(2.25rem, 10vw, 3.2rem); }
+            .hero-visual { min-height: 285px; margin-top: 12px; }
+            .hero-image-frame { width: min(76%, 285px); }
+            .hero-note { left: 0; top: 15px; padding: 9px 12px; font-size: .67rem; }
+            .hero-sticker { right: 0; bottom: 5px; width: 90px; height: 90px; border-width: 5px; }
+            .hero-sticker strong { font-size: 1.05rem; }
+            .hero-sticker span { font-size: .53rem; }
+            .menu-section { padding: 54px 0 60px; border-radius: 25px 25px 0 0; }
+            .menu-controls { padding: 17px; }
+            .category-filter { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: thin; }
+            .category-btn { flex: 0 0 auto; }
+            .menu-toolbar { align-items: flex-start; }
+            .toolbar-actions { width: 100%; }
+            .sort-select { flex: 1; min-width: 125px; }
+            .category-heading { font-size: 1.18rem; }
+            .food-card-body { min-height: 180px; padding: 14px; }
+            .food-title { font-size: .87rem; }
+            .food-price { font-size: .84rem; }
+            .detail-btn { padding: 7px 9px; font-size: .65rem; }
+            .modal-product-media { height: 215px; }
+            .back-to-top { right: 15px; bottom: 15px; }
+        }
+
+        @media (max-width: 400px) {
+            .food-card-body { min-height: 190px; padding: 12px; }
+            .food-bottom { align-items: flex-start; flex-direction: column; }
+            .detail-btn { width: 100%; }
+            .hero-actions > a { width: 100%; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
-            *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-        }
-        /* PAGE ENTRANCE / SABANA INTRO */
-        .sabana-intro {
-            position: fixed;
-            inset: 0;
-            z-index: 2000;
-            display: grid;
-            place-items: center;
-            background: radial-gradient(circle at 50% 35%, #e77c76, var(--sabana-red-dark) 85%);
-            color: #fff;
-            pointer-events: none;
-            animation: introExit .45s .65s ease-in-out both;
-        }
-        .intro-content { text-align: center; padding: 24px; animation: introLogo .55s cubic-bezier(.2,.8,.2,1) both; }
-        .intro-mark { font-size: clamp(2.8rem, 10vw, 5rem); font-weight: 800; letter-spacing: -.06em; line-height: 1.1; }
-        .intro-mark span { color: var(--sabana-yellow); }
-        .intro-caption { margin: 10px 0 22px; font-size: .8rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
-        .intro-line { width: 70px; height: 4px; background: var(--sabana-yellow); border-radius: 10px; margin: auto; animation: introLine .6s ease both; }
-        @keyframes introLogo { from { opacity: 0; transform: translateY(14px) scale(.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
-        @keyframes introLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-        @keyframes introExit { from { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; } }
-        @keyframes pageEnter { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes navbarEnter { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
-        .navbar > .container { animation: navbarEnter .5s .65s both; }
-        .menu-hero { animation: pageEnter .6s .65s both; }
-        .menu-hero .badge { animation: pageEnter .5s .82s both; }
-        .hero-title { animation: pageEnter .65s .92s both; }
-        .hero-subtitle { animation: pageEnter .65s 1.02s both; }
-        .menu-hero .row > .col-lg-4 { animation: pageEnter .7s .9s both; }
-        .menu-section > .container > .text-center:first-child { animation: pageEnter .55s 1.08s both; }
-        .search-box { animation: pageEnter .55s 1.18s both; }
-        .category-filter { animation: pageEnter .55s 1.28s both; }
-        .menu-toolbar { animation: pageEnter .55s 1.38s both; }
-        @media (prefers-reduced-motion: reduce) {
-            .sabana-intro { display: none; }
-            .navbar > .container, .menu-hero, .menu-hero .badge, .hero-title, .hero-subtitle,
-            .menu-hero .row > .col-lg-4, .menu-section > .container > .text-center:first-child,
-            .search-box, .category-filter, .menu-toolbar, .hero-icon { animation: none !important; }
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
         }
     </style>
 </head>
 
 <body>
+    <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
 
-    <!-- ANIMASI PEMBUKA (dekoratif, tidak menghalangi interaksi) -->
-    <div id="sabanaIntro" class="sabana-intro" aria-hidden="true">
-        <div class="intro-content">
-            <div class="intro-mark">Sabana<span>.</span></div>
-            <p class="intro-caption">Fried Chicken</p>
-            <div class="intro-line"></div>
-        </div>
+    <div class="announcement">
+        Selamat datang di Sabana Fried Chicken.
+        <a href="{{ route('home') }}#kemitraan">Kenali Sabana <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
     </div>
 
-    <script>
-        (() => {
-            const intro = document.getElementById('sabanaIntro');
-            if (!intro) return;
-            const dismiss = () => intro.remove();
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                dismiss();
-                return;
-            }
-            intro.addEventListener('animationend', event => {
-                if (event.target === intro && event.animationName === 'introExit') dismiss();
-            });
-            // Fallback: do not keep the intro on screen if an animation is interrupted.
-            window.setTimeout(dismiss, 1500);
-        })();
-    </script>
-
-
-    <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg">
-        <div class="container">
-
-            <a class="navbar-brand" href="{{ route('home') }}">
-                Sabana<span style="color:#333;">.</span>
-            </a>
-
-            <button
-                class="navbar-toggler border-0 shadow-none"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbarNav"
-                aria-label="Toggle navigation">
-
-                <i class="bi bi-list fs-2"></i>
-            </button>
-
-            <div class="collapse navbar-collapse" id="navbarNav">
-
-                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('home') }}">
-                            Home
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link active" href="{{ route('menu') }}">
-                            Menu
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">
-                            News
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">
-                            Kemitraan
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">
-                            Hubungi Kami
-                        </a>
-                    </li>
-
-                </ul>
-
-                <a href="{{ route('dashboard') }}" class="btn btn-login">
-                    Login
+    <header>
+        <nav class="navbar navbar-expand-lg site-navbar" aria-label="Navigasi utama">
+            <div class="container">
+                <a class="navbar-brand" href="{{ route('home') }}" aria-label="Sabana, kembali ke beranda">
+                    <span class="brand-mark" aria-hidden="true"><i class="bi bi-fire"></i></span>
+                    Sabana<span class="brand-dot">.</span>
                 </a>
 
+                <button class="navbar-toggler border-0 shadow-none" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#mainNavigation"
+                        aria-controls="mainNavigation" aria-expanded="false"
+                        aria-label="Buka navigasi">
+                    <i class="bi bi-list fs-2" aria-hidden="true"></i>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavigation">
+                    <ul class="navbar-nav mx-auto my-3 my-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="{{ route('home') }}">Beranda</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="{{ route('menu') }}" aria-current="page">Menu</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#news">News</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#kemitraan">Kemitraan</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#hubungi">Hubungi Kami</a></li>
+                    </ul>
+
+                    <div class="navbar-action d-flex justify-content-lg-end">
+                        <a href="{{ route('dashboard') }}" class="btn-brand">
+                            <i class="bi bi-person-circle" aria-hidden="true"></i>
+                            Login
+                        </a>
+                    </div>
+                </div>
             </div>
-        </div>
-    </nav>
+        </nav>
+    </header>
 
-
-    <!-- HERO -->
-    <div class="container-fluid px-3 mb-0">
-
-        <div class="menu-hero">
-
+    <main id="konten-utama">
+        <section class="hero-wrap" aria-labelledby="hero-title">
             <div class="container">
-
-                <div class="row align-items-center">
-
-                    <div class="col-lg-8">
-
-                        <span class="badge bg-white text-danger rounded-pill px-3 py-2 mb-3">
-                            <i class="bi bi-star-fill me-1"></i>
-                            Menu Sabana
-                        </span>
-
-                        <h1 class="hero-title">
-                            PILIH MENU<br>
-                            FAVORITMU!
-                        </h1>
-
-                        <p class="hero-subtitle mt-3">
-                            Dari ayam goreng renyah, paket nasi,
-                            hingga berbagai pilihan menu spesial.
-                            Temukan favoritmu di Sabana Fried Chicken!
-                        </p>
-
-                    </div>
-
-                    <div class="col-lg-4 text-center d-none d-lg-block">
-                        <i class="bi bi-egg-fried hero-icon"></i>
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="hero-decoration">SABANA</div>
-
-        </div>
-    </div>
-
-
-    <!-- MENU SECTION -->
-    <section class="menu-section">
-
-        <div class="container">
-
-            <!-- SECTION HEADER -->
-            <div class="text-center mb-4">
-
-                <h2 class="section-title">
-                    Daftar Menu Kami
-                </h2>
-
-                <p class="text-muted">
-                    Pilih menu lezat favorit keluarga Anda.
-                </p>
-
-            </div>
-
-
-            <!-- SEARCH MENU -->
-            <div class="search-box">
-
-                <i class="bi bi-search"></i>
-
-                <input
-                    type="text"
-                    id="searchMenu"
-                    class="form-control"
-                    placeholder="Cari menu favoritmu..."
-                    aria-label="Cari menu" autocomplete="off">
-
-                <button type="button" id="clearSearch" class="search-clear d-none" aria-label="Hapus pencarian">
-                    <i class="bi bi-x-lg"></i>
-                </button>
-
-            </div>
-
-
-            <!-- CATEGORY FILTER -->
-            <div class="category-filter">
-
-                <button
-                    type="button"
-                    class="category-btn active"
-                    data-category="all" aria-pressed="true">
-
-                    <i class="bi bi-grid-fill me-1"></i>
-                    Semua Menu
-
-                </button>
-
-                @foreach($categories as $category)
-
-                    <button
-                        type="button"
-                        class="category-btn"
-                        data-category="{{ $category->id }}" aria-pressed="false">
-
-                        {{ $category->category_name }}
-
-                    </button>
-
-                @endforeach
-
-            </div>
-
-
-            <!-- MENU TOOLBAR -->
-            <div class="menu-toolbar">
-                <div id="menuCount" class="menu-count" role="status" aria-live="polite"></div>
-                <div class="d-flex align-items-center gap-2">
-                    <button type="button" id="favoriteFilter" class="category-btn" aria-pressed="false">
-                        <i class="bi bi-heart me-1"></i> Favorit (<span id="favoriteCount">0</span>)
-                    </button>
-                    <select id="sortMenu" class="form-select" aria-label="Urutkan menu per kategori">
-                        <option value="default">Urutan awal</option>
-                        <option value="price-asc">Harga terendah</option>
-                        <option value="price-desc">Harga tertinggi</option>
-                        <option value="name-asc">Nama A–Z</option>
-                        <option value="name-desc">Nama Z–A</option>
-                    </select>
-                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" id="resetFilters">
-                        <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
-                    </button>
-                </div>
-            </div>
-
-            <!-- PRODUCT LIST -->
-            <div id="menuContainer">
-
-                @forelse($categories as $category)
-
-                    <!-- CATEGORY SECTION -->
-                    <div
-                        class="category-section mb-5"
-                        data-category="{{ $category->id }}">
-
-                        <div class="mb-4">
-
-                            <h3 class="category-heading">
-                                {{ $category->category_name }}
-                            </h3>
-
-                            <div class="category-line"></div>
-
-                            @if($category->description)
-                                <p class="text-muted small mt-2">
-                                    {{ $category->description }}
+                <div class="menu-hero">
+                    <div class="row align-items-center g-4">
+                        <div class="col-lg-6">
+                            <div class="hero-copy">
+                                <span class="eyebrow">Pilihan menu Sabana</span>
+                                <h1 class="hero-title" id="hero-title">Temukan menu <span>favoritmu.</span></h1>
+                                <p class="hero-subtitle">
+                                    Dari ayam goreng hingga pilihan menu pendamping, jelajahi sajian
+                                    Sabana yang cocok untuk menemani waktu makan bersama.
                                 </p>
-                            @endif
-
+                                <div class="hero-actions">
+                                    <a href="#daftar-menu" class="btn-brand">
+                                        Lihat Daftar Menu <i class="bi bi-arrow-down" aria-hidden="true"></i>
+                                    </a>
+                                    <a href="{{ route('home') }}" class="btn-outline-brand">
+                                        Kembali ke Beranda <i class="bi bi-house" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </div>
                         </div>
 
+                        <div class="col-lg-6">
+                            <div class="hero-visual" aria-label="Ilustrasi sajian ayam goreng">
+                                <div class="hero-image-frame">
+                                    <img
+                                        src="https://images.unsplash.com/photo-1562967914-608f82629710?q=85&w=900&auto=format&fit=crop"
+                                        alt="Ilustrasi hidangan ayam goreng crispy"
+                                        fetchpriority="high">
+                                </div>
+                                <div class="hero-note">
+                                    <i class="bi bi-heart-fill" aria-hidden="true"></i>
+                                    Pilihan untuk momen bersama
+                                </div>
+                                <div class="hero-sticker" aria-label="Sabana sejak 2006">
+                                    <strong>Sejak</strong>
+                                    <strong>2006</strong>
+                                    <span>Sabana</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                        <!-- PRODUCTS -->
-                        <div class="row g-4">
+        <section class="menu-section" id="daftar-menu" aria-labelledby="menu-title">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">Menu pilihan</span>
+                    <h2 id="menu-title">Daftar Menu Sabana</h2>
+                    <p>
+                        Cari menu berdasarkan nama, pilih kategori, atau urutkan berdasarkan harga.
+                        Simpan produk yang Anda sukai ke daftar favorit.
+                    </p>
+                </div>
 
-                            @foreach($category->products as $product)
+                <div class="menu-controls">
+                    <div class="search-box">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                        <label class="visually-hidden" for="searchMenu">Cari menu favorit</label>
+                        <input
+                            type="search"
+                            id="searchMenu"
+                            placeholder="Cari nama menu atau deskripsi..."
+                            autocomplete="off"
+                            aria-controls="menuContainer">
+                        <button type="button" id="clearSearch" class="search-clear" aria-label="Hapus pencarian" hidden>
+                            <i class="bi bi-x-lg" aria-hidden="true"></i>
+                        </button>
+                    </div>
 
-                                <div
-                                    class="col-6 col-md-4 col-lg-3 product-item"
-                                    data-id="{{ $product->id }}"
-                                    data-name="{{ $product->product_name }}"
-                                    data-description="{{ $product->description ?? '' }}"
-                                    data-price="{{ $product->price }}"
-                                    data-category-name="{{ $category->category_name }}">
+                    <div class="category-filter" role="group" aria-label="Filter kategori menu">
+                        <button type="button" class="category-btn is-active"
+                                data-category-filter="all" aria-pressed="true">
+                            <i class="bi bi-grid-fill" aria-hidden="true"></i>
+                            Semua Menu
+                        </button>
 
-                                    <div class="food-card">
+                        @foreach($categories as $category)
+                            @if($category->products->isNotEmpty())
+                                <button type="button" class="category-btn"
+                                        data-category-filter="{{ $category->id }}" aria-pressed="false">
+                                    {{ $category->category_name }}
+                                </button>
+                            @endif
+                        @endforeach
+                    </div>
+                </div>
 
-                                        <!-- PRODUCT IMAGE -->
-                                        <div class="food-image-wrapper">
+                <div class="menu-toolbar">
+                    <div class="menu-count" id="menuCount" role="status" aria-live="polite">
+                        Menyiapkan daftar menu...
+                    </div>
 
-                                            @if($product->image)
+                    <div class="toolbar-actions">
+                        <button type="button" id="favoriteFilter" class="category-btn" aria-pressed="false">
+                            <i class="bi bi-heart" aria-hidden="true"></i>
+                            Favorit (<span id="favoriteCount">0</span>)
+                        </button>
 
-                                                <img
-                                                    src="{{ asset('storage/' . $product->image) }}"
-                                                    alt="{{ $product->product_name }}"
-                                                    class="food-image"
-                                                    loading="lazy"
-                                                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                        <label class="visually-hidden" for="sortMenu">Urutkan menu</label>
+                        <select id="sortMenu" class="sort-select">
+                            <option value="default">Urutan awal</option>
+                            <option value="price-asc">Harga terendah</option>
+                            <option value="price-desc">Harga tertinggi</option>
+                            <option value="name-asc">Nama A–Z</option>
+                            <option value="name-desc">Nama Z–A</option>
+                        </select>
 
-                                                <div class="food-placeholder"
-                                                     style="display:none;">
-                                                    <i class="bi bi-egg-fried"></i>
-                                                </div>
+                        <button type="button" id="resetFilters" class="reset-btn">
+                            <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+                            Reset
+                        </button>
+                    </div>
+                </div>
 
-                                            @else
+                <div id="menuContainer">
+                    @foreach($categories as $category)
+                        @if($category->products->isNotEmpty())
+                            <section class="category-section"
+                                     data-category-section="{{ $category->id }}"
+                                     aria-labelledby="category-title-{{ $category->id }}">
+                                <div class="category-heading-row">
+                                    <div>
+                                        <h3 class="category-heading" id="category-title-{{ $category->id }}">
+                                            {{ $category->category_name }}
+                                        </h3>
+                                        <div class="category-line"></div>
 
-                                                <div class="food-placeholder">
-                                                    <i class="bi bi-egg-fried"></i>
-                                                </div>
-
-                                            @endif
-
-                                            <button type="button" class="favorite-btn" aria-pressed="false" aria-label="Tambahkan {{ $product->product_name }} ke favorit" title="Favorit">
-                                                <i class="bi bi-heart" aria-hidden="true"></i>
-                                            </button>
-
-                                            <span class="food-badge">
-                                                {{ $category->category_name }}
-                                            </span>
-
-                                        </div>
-
-
-                                        <!-- PRODUCT INFORMATION -->
-                                        <div class="food-card-body">
-
-                                            <h5 class="food-title">
-                                                {{ $product->product_name }}
-                                            </h5>
-
-                                            <p class="food-description">
-
-                                                {{ $product->description
-                                                    ? Str::limit($product->description, 80)
-                                                    : 'Menu lezat pilihan Sabana Fried Chicken.' }}
-
-                                            </p>
-
-
-                                            <!-- PRICE -->
-                                            <div class="food-bottom">
-
-                                                <div class="food-price">
-                                                    Rp {{ number_format($product->price, 0, ',', '.') }}
-                                                </div>
-
-                                                <div class="food-status mt-1">
-                                                    <i class="bi bi-check-circle-fill me-1"></i>
-                                                    Tersedia
-                                                </div>
-                                                <button type="button" class="detail-btn mt-3">
-                                                    <i class="bi bi-eye me-1"></i> Lihat Detail
-                                                </button>
-
-                                            </div>
-
-                                        </div>
-
+                                        @if($category->description)
+                                            <p class="category-description">{{ $category->description }}</p>
+                                        @endif
                                     </div>
+
+                                    <span class="category-total">
+                                        {{ $category->products->count() }} produk
+                                    </span>
                                 </div>
 
-                            @endforeach
+                                <div class="row g-3 g-md-4 product-grid">
+                                    @foreach($category->products as $product)
+                                        <div
+                                            class="col-6 col-md-4 col-xl-3 product-item"
+                                            data-id="{{ $product->id }}"
+                                            data-name="{{ $product->product_name }}"
+                                            data-description="{{ $product->description ?? '' }}"
+                                            data-price="{{ (float) $product->price }}"
+                                            data-category-name="{{ $category->category_name }}">
 
-                        </div>
+                                            <article class="food-card">
+                                                <div class="food-image-wrapper">
+                                                    @if($product->image)
+                                                        <img
+                                                            src="{{ asset('storage/' . $product->image) }}"
+                                                            alt="{{ $product->product_name }}"
+                                                            class="food-image"
+                                                            loading="lazy">
+                                                        <div class="image-fallback d-none" aria-hidden="true">
+                                                            <i class="bi bi-egg-fried"></i>
+                                                        </div>
+                                                    @else
+                                                        <div class="image-fallback" aria-hidden="true">
+                                                            <i class="bi bi-egg-fried"></i>
+                                                        </div>
+                                                    @endif
 
-                    </div>
+                                                    <span class="food-badge">{{ $category->category_name }}</span>
 
-                @empty
+                                                    <button
+                                                        type="button"
+                                                        class="favorite-btn"
+                                                        aria-pressed="false"
+                                                        aria-label="Tambahkan {{ $product->product_name }} ke favorit"
+                                                        title="Simpan ke favorit">
+                                                        <i class="bi bi-heart" aria-hidden="true"></i>
+                                                    </button>
+                                                </div>
 
-                    <div id="initialEmpty" class="empty-state">
+                                                <div class="food-card-body">
+                                                    <h4 class="food-title">{{ $product->product_name }}</h4>
 
-                        <i class="bi bi-basket"></i>
+                                                    <p class="food-description">
+                                                        {{ $product->description
+                                                            ? Str::limit($product->description, 90)
+                                                            : 'Menu pilihan Sabana Fried Chicken.' }}
+                                                    </p>
 
-                        <h5 class="mt-3">
-                            Belum Ada Menu
-                        </h5>
+                                                    <div class="food-bottom">
+                                                        <span class="food-price">
+                                                            Rp {{ number_format($product->price, 0, ',', '.') }}
+                                                        </span>
 
-                        <p>
-                            Menu Sabana belum tersedia saat ini.
-                        </p>
+                                                        <button type="button" class="detail-btn">
+                                                            <i class="bi bi-eye" aria-hidden="true"></i>
+                                                            Detail
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            </section>
+                        @endif
+                    @endforeach
+                </div>
 
-                    </div>
+                <div id="emptyCatalog" class="empty-state" hidden>
+                    <i class="bi bi-basket" aria-hidden="true"></i>
+                    <h3>Menu Belum Tersedia</h3>
+                    <p>Belum ada produk yang ditampilkan saat ini. Silakan periksa kembali nanti.</p>
+                </div>
 
-                @endforelse
-
+                <div id="noResults" class="empty-state" hidden>
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    <h3 id="noResultsTitle">Menu Tidak Ditemukan</h3>
+                    <p id="noResultsText">Coba gunakan kata kunci atau kategori yang berbeda.</p>
+                    <button type="button" id="emptyReset" class="btn-outline-brand mt-3">
+                        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+                        Tampilkan Semua Menu
+                    </button>
+                </div>
             </div>
+        </section>
+    </main>
 
-
-            <!-- NO SEARCH RESULTS -->
-            <div id="noResults" class="empty-state d-none">
-
-                <i class="bi bi-search"></i>
-
-                <h5 class="mt-3">
-                    <span id="noResultsTitle">Menu Tidak Ditemukan</span>
-                </h5>
-
-                <p>
-                    <span id="noResultsText">Coba gunakan kata kunci atau kategori lain.</span>
-                </p>
-
-                <button type="button" id="emptyReset" class="category-btn mt-2">
-                    <i class="bi bi-arrow-counterclockwise me-1"></i> Tampilkan Semua Menu
-                </button>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- FOOTER -->
-    <footer>
-
+    <footer class="site-footer">
         <div class="container">
-
             <div class="row g-4">
-
                 <div class="col-lg-4">
-
-                    <h3 class="fw-bold mb-3">
-                        Sabana.
-                    </h3>
-
-                    <p style="color:rgba(255,255,255,0.7);">
-                        Sabana Fried Chicken menghadirkan
-                        pilihan ayam goreng dan menu lezat
-                        untuk keluarga Indonesia.
+                    <a href="{{ route('home') }}" class="footer-brand">Sabana<span>.</span></a>
+                    <p class="footer-copy">
+                        Sabana Fried Chicken menghadirkan pilihan ayam goreng dan menu untuk
+                        menemani momen makan bersama keluarga Indonesia.
                     </p>
+                </div>
 
+                <div class="col-6 col-lg-2">
+                    <h2 class="footer-title">Jelajahi</h2>
+                    <a href="{{ route('home') }}" class="footer-link">Beranda</a>
+                    <a href="{{ route('menu') }}" class="footer-link">Menu</a>
+                    <a href="{{ route('home') }}#news" class="footer-link">News</a>
+                    <a href="{{ route('home') }}#kemitraan" class="footer-link">Kemitraan</a>
+                </div>
+
+                <div class="col-6 col-lg-2">
+                    <h2 class="footer-title">Bantuan</h2>
+                    <a href="{{ route('home') }}#faq" class="footer-link">FAQ</a>
+                    <a href="{{ route('home') }}#hubungi" class="footer-link">Hubungi Kami</a>
+                    <a href="https://sabana.co.id/" class="footer-link" target="_blank" rel="noopener noreferrer">Website Resmi</a>
                 </div>
 
                 <div class="col-lg-4">
-
-                    <h5 class="footer-title">
-                        Navigasi
-                    </h5>
-
-                    <a href="{{ route('home') }}" class="footer-link">
-                        Home
-                    </a>
-
-                    <a href="{{ route('menu') }}" class="footer-link">
-                        Menu
-                    </a>
-
-                    <a href="#" class="footer-link">
-                        Kemitraan
-                    </a>
-
-                    <a href="#" class="footer-link">
-                        Hubungi Kami
-                    </a>
-
-                </div>
-
-                <div class="col-lg-4">
-
-                    <h5 class="footer-title">
-                        Lokasi Outlet
-                    </h5>
-
-                    <p style="color:rgba(255,255,255,0.7);">
-                        <i class="bi bi-geo-alt-fill me-1"></i>
+                    <h2 class="footer-title">Informasi Outlet</h2>
+                    <p class="footer-address">
+                        <i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>
                         Minangkabau, Jakarta Selatan
                     </p>
-
-                    <p style="color:rgba(255,255,255,0.7);">
-                        <i class="bi bi-clock me-1"></i>
-                        Informasi jam operasional tersedia di outlet.
+                    <p class="footer-address">
+                        <i class="bi bi-clock me-1" aria-hidden="true"></i>
+                        Informasi jam operasional dapat dikonfirmasi langsung kepada outlet.
                     </p>
-
+                    <a href="https://sabana.co.id/" class="footer-link" target="_blank" rel="noopener noreferrer">
+                        Kunjungi kanal resmi <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </a>
                 </div>
-
             </div>
 
-            <hr class="border-light opacity-25 mt-4">
-
-            <div class="text-center"
-                 style="color:rgba(255,255,255,0.6);">
-
-                <small>
-                    &copy; {{ date('Y') }} Sabana Fried Chicken.
-                    Dikembangkan oleh Kelompok 5
-                    Sistem Informasi Telkom University.
-                </small>
-
+            <div class="footer-bottom">
+                &copy; {{ date('Y') }} Sabana Fried Chicken.
+                Dikembangkan oleh Kelompok 5 Sistem Informasi Telkom University.
             </div>
-
         </div>
-
     </footer>
 
-
-    <!-- PRODUCT DETAIL MODAL -->
-    <div class="modal fade product-modal" id="productModal" tabindex="-1" aria-labelledby="modalProductName" aria-hidden="true">
+    <div class="modal fade product-modal" id="productModal" tabindex="-1"
+         aria-labelledby="modalProductName" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content">
-                <div class="modal-header border-0">
-                    <span id="modalCategory" class="text-danger fw-semibold small"></span>
+                <div class="modal-header">
+                    <span class="modal-category" id="modalCategory"></span>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                 </div>
-                <div class="modal-body p-0">
-                    <div class="modal-product-media">
-                        <img id="modalImage" class="d-none" alt="">
-                        <div id="modalPlaceholder" class="food-placeholder"><i class="bi bi-egg-fried"></i></div>
+
+                <div class="modal-product-media">
+                    <img id="modalImage" class="d-none" src="" alt="">
+                    <div id="modalPlaceholder" class="image-fallback" aria-hidden="true">
+                        <i class="bi bi-egg-fried"></i>
                     </div>
-                    <div class="p-4">
-                        <h4 id="modalProductName" class="fw-bold"></h4>
-                        <p id="modalDescription" class="modal-description text-muted"></p>
-                        <div id="modalPrice" class="food-price fs-4"></div>
-                        <button type="button" id="modalFavorite" class="detail-btn mt-3"></button>
-                    </div>
+                </div>
+
+                <div class="modal-product-content">
+                    <h2 class="modal-product-title" id="modalProductName"></h2>
+                    <p class="modal-description" id="modalDescription"></p>
+                    <div class="modal-product-price" id="modalPrice"></div>
+
+                    <button type="button" id="modalFavorite" class="modal-favorite" aria-pressed="false">
+                        <i class="bi bi-heart" aria-hidden="true"></i>
+                        Tambahkan ke Favorit
+                    </button>
+
+                    <p class="small text-muted mt-3 mb-0">
+                        Harga dan ketersediaan produk dapat berubah sesuai outlet.
+                        Silakan konfirmasi langsung kepada outlet terkait.
+                    </p>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- FAVORITE TOAST -->
     <div class="toast-container position-fixed end-0 p-3">
         <div id="favoriteToast" class="toast border-0" role="status" aria-live="polite" aria-atomic="true">
             <div class="toast-header">
-                <i class="bi bi-heart-fill text-danger me-2"></i>
+                <i class="bi bi-heart-fill text-danger me-2" aria-hidden="true"></i>
                 <strong class="me-auto">Sabana</strong>
                 <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Tutup"></button>
             </div>
@@ -972,228 +1376,394 @@
     </div>
 
     <button type="button" id="backToTop" class="back-to-top" aria-label="Kembali ke atas" title="Kembali ke atas">
-        <i class="bi bi-arrow-up"></i>
+        <i class="bi bi-arrow-up" aria-hidden="true"></i>
     </button>
 
-    <!-- BOOTSTRAP JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
-
-    <!-- INTERACTIVE MENU JAVASCRIPT -->
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const $ = id => document.getElementById(id);
-            const search = $('searchMenu');
-            const sort = $('sortMenu');
-            const buttons = [...document.querySelectorAll('.category-btn[data-category]')];
-            const sections = [...document.querySelectorAll('.category-section')];
-            const products = [...document.querySelectorAll('.product-item')];
-            const navbar = document.querySelector('.navbar');
-            const currency = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 });
-            const collator = new Intl.Collator('id', { sensitivity: 'base', numeric: true });
-            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-            const storageKey = 'sabana.menu.favorites.v1';
-            let selectedCategory = 'all';
+        document.addEventListener("DOMContentLoaded", () => {
+            "use strict";
+
+            const $ = (id) => document.getElementById(id);
+            const search = $("searchMenu");
+            const sort = $("sortMenu");
+            const categoryButtons = [...document.querySelectorAll("[data-category-filter]")];
+            const categorySections = [...document.querySelectorAll("[data-category-section]")];
+            const products = [...document.querySelectorAll(".product-item")];
+            const navbar = document.querySelector(".site-navbar");
+            const navCollapse = $("mainNavigation");
+            const backToTop = $("backToTop");
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+            const storageKey = "sabana.menu.favorites.v2";
+            const currency = new Intl.NumberFormat("id-ID", {
+                style: "currency",
+                currency: "IDR",
+                maximumFractionDigits: 0
+            });
+            const collator = new Intl.Collator("id", { sensitivity: "base", numeric: true });
+            const originalOrder = new Map(products.map((product, index) => [product, index]));
+
+            let selectedCategory = "all";
             let favoritesOnly = false;
+            let favorites = new Set();
             let activeProduct = null;
             let modalTrigger = null;
-            let favorites = new Set();
             let storageAvailable = true;
 
-            // Restore favorites safely, even if local storage is blocked.
             try {
-                const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
-                if (Array.isArray(saved)) favorites = new Set(saved.map(String));
-            } catch (error) { /* Use an empty list for invalid or inaccessible storage. */ }
-
-            const productModal = new bootstrap.Modal($('productModal'));
-            const toast = new bootstrap.Toast($('favoriteToast'), { delay: 2500 });
-            const order = new Map(products.map((product, index) => [product, index]));
-            const visibleState = new WeakMap();
-
-            const normalize = text => String(text || '').toLocaleLowerCase('id-ID').trim();
-
-            function animateCard(product) {
-                if (reduceMotion.matches) return;
-                product.classList.remove('reveal');
-                void product.offsetWidth;
-                product.classList.add('reveal');
+                const savedFavorites = JSON.parse(localStorage.getItem(storageKey) || "[]");
+                if (Array.isArray(savedFavorites)) {
+                    favorites = new Set(savedFavorites.map(String));
+                }
+            } catch (error) {
+                storageAvailable = false;
             }
 
-            // Search, category and favorite filters work together.
-            function filterProducts() {
-                const words = normalize(search.value).split(/\s+/).filter(Boolean);
-                let total = 0;
-                $('clearSearch').classList.toggle('d-none', search.value.length === 0);
-                sections.forEach(section => {
-                    const categoryMatches = selectedCategory === 'all' || selectedCategory === section.dataset.category;
-                    let count = 0;
-                    section.querySelectorAll('.product-item').forEach(product => {
-                        const searchable = normalize([product.dataset.name, product.dataset.description, product.dataset.categoryName].join(' '));
-                        const visible = categoryMatches && words.every(word => searchable.includes(word)) && (!favoritesOnly || favorites.has(product.dataset.id));
-                        product.classList.toggle('d-none', !visible);
-                        if (visible) { count++; total++; }
-                        if (visible && visibleState.get(product) !== true) animateCard(product);
-                        visibleState.set(product, visible);
-                    });
-                    section.classList.toggle('d-none', count === 0);
+            const productModalElement = $("productModal");
+            const productModal = window.bootstrap
+                ? window.bootstrap.Modal.getOrCreateInstance(productModalElement)
+                : null;
+            const favoriteToast = window.bootstrap
+                ? window.bootstrap.Toast.getOrCreateInstance($("favoriteToast"), { delay: 2500 })
+                : null;
+
+            // Tampilkan placeholder jika gambar produk tidak ditemukan.
+            document.querySelectorAll(".food-image").forEach((image) => {
+                image.addEventListener("error", () => {
+                    image.classList.add("d-none");
+                    const fallback = image.parentElement.querySelector(".image-fallback");
+                    fallback?.classList.remove("d-none");
+                    image.dataset.failed = "true";
+                }, { once: true });
+            });
+
+            // Navbar sticky dan tombol kembali ke atas.
+            const handleScroll = () => {
+                navbar?.classList.toggle("is-scrolled", window.scrollY > 12);
+                backToTop?.classList.toggle("is-visible", window.scrollY > 420);
+            };
+
+            window.addEventListener("scroll", handleScroll, { passive: true });
+            handleScroll();
+
+            backToTop?.addEventListener("click", () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: reduceMotion.matches ? "auto" : "smooth"
                 });
-                $('menuCount').textContent = `Menampilkan ${total} dari ${products.length} menu`;
-                if ($('initialEmpty')) $('initialEmpty').classList.toggle('d-none', products.length > 0);
-                const noProducts = products.length === 0;
-                $('noResults').classList.toggle('d-none', total > 0 || (noProducts && !!$('initialEmpty')));
-                $('noResultsTitle').textContent = noProducts ? 'Belum Ada Menu' : favoritesOnly ? 'Tidak Ada Favorit yang Cocok' : 'Menu Tidak Ditemukan';
-                $('noResultsText').textContent = noProducts ? 'Menu Sabana belum tersedia saat ini.' : favoritesOnly ? 'Simpan menu dengan ikon hati atau ubah filter pencarian.' : 'Coba gunakan kata kunci atau kategori lain.';
-                $('emptyReset').classList.toggle('d-none', noProducts);
-            }
+            });
 
-            function selectCategory(value) {
-                selectedCategory = value;
-                buttons.forEach(button => {
-                    const active = button.dataset.category === value;
-                    button.classList.toggle('active', active);
-                    button.setAttribute('aria-pressed', String(active));
+            // Tutup navigasi mobile setelah memilih tautan dalam halaman.
+            document.querySelectorAll('.navbar-nav a[href*="#"]').forEach((link) => {
+                link.addEventListener("click", () => {
+                    if (window.bootstrap && navCollapse?.classList.contains("show")) {
+                        window.bootstrap.Collapse.getOrCreateInstance(navCollapse).hide();
+                    }
                 });
+            });
+
+            const normalize = (value) => String(value || "").toLocaleLowerCase("id-ID").trim();
+
+            function updateFavoriteButtons() {
+                let favoriteCount = 0;
+
+                products.forEach((product) => {
+                    const isFavorite = favorites.has(product.dataset.id);
+                    const button = product.querySelector(".favorite-btn");
+
+                    if (isFavorite) favoriteCount += 1;
+
+                    if (button) {
+                        button.classList.toggle("is-favorite", isFavorite);
+                        button.setAttribute("aria-pressed", String(isFavorite));
+                        button.setAttribute(
+                            "aria-label",
+                            `${isFavorite ? "Hapus" : "Tambahkan"} ${product.dataset.name} ${isFavorite ? "dari" : "ke"} favorit`
+                        );
+                        button.title = isFavorite ? "Hapus dari favorit" : "Simpan ke favorit";
+                        const icon = button.querySelector("i");
+                        if (icon) icon.className = isFavorite ? "bi bi-heart-fill" : "bi bi-heart";
+                    }
+                });
+
+                $("favoriteCount").textContent = favoriteCount;
+                $("favoriteFilter").classList.toggle("is-active", favoritesOnly);
+                $("favoriteFilter").setAttribute("aria-pressed", String(favoritesOnly));
+
+                const filterIcon = $("favoriteFilter").querySelector("i");
+                if (filterIcon) {
+                    filterIcon.className = favoritesOnly ? "bi bi-heart-fill" : "bi bi-heart";
+                }
+
+                updateModalFavoriteButton();
             }
 
-            // Preserve category groups while sorting the cards inside each group.
-            function sortProducts() {
-                sections.forEach(section => {
-                    const items = [...section.querySelectorAll('.product-item')];
-                    if (!items.length) return;
-                    const parent = items[0].parentElement;
-                    items.sort((a, b) => {
-                        let result = 0;
-                        switch (sort.value) {
-                            case 'price-asc': result = Number(a.dataset.price) - Number(b.dataset.price); break;
-                            case 'price-desc': result = Number(b.dataset.price) - Number(a.dataset.price); break;
-                            case 'name-asc': result = collator.compare(a.dataset.name, b.dataset.name); break;
-                            case 'name-desc': result = collator.compare(b.dataset.name, a.dataset.name); break;
+            function updateModalFavoriteButton() {
+                if (!activeProduct) return;
+
+                const isFavorite = favorites.has(activeProduct.dataset.id);
+                const button = $("modalFavorite");
+                button.classList.toggle("is-favorite", isFavorite);
+                button.setAttribute("aria-pressed", String(isFavorite));
+                button.innerHTML = isFavorite
+                    ? '<i class="bi bi-heart-fill" aria-hidden="true"></i> Hapus dari Favorit'
+                    : '<i class="bi bi-heart" aria-hidden="true"></i> Tambahkan ke Favorit';
+            }
+
+            function updateCatalog() {
+                const keywords = normalize(search.value).split(/\s+/).filter(Boolean);
+                let visibleCount = 0;
+
+                $("clearSearch").hidden = search.value.length === 0;
+
+                categorySections.forEach((section) => {
+                    const sectionMatches = selectedCategory === "all"
+                        || section.dataset.categorySection === selectedCategory;
+                    let sectionVisibleCount = 0;
+
+                    section.querySelectorAll(".product-item").forEach((product) => {
+                        const searchableText = normalize([
+                            product.dataset.name,
+                            product.dataset.description,
+                            product.dataset.categoryName
+                        ].join(" "));
+
+                        const matchesSearch = keywords.every((word) => searchableText.includes(word));
+                        const matchesFavorite = !favoritesOnly || favorites.has(product.dataset.id);
+                        const isVisible = sectionMatches && matchesSearch && matchesFavorite;
+
+                        product.hidden = !isVisible;
+
+                        if (isVisible) {
+                            sectionVisibleCount += 1;
+                            visibleCount += 1;
                         }
-                        return result || order.get(a) - order.get(b);
                     });
-                    items.forEach(item => parent.appendChild(item));
+
+                    section.hidden = sectionVisibleCount === 0;
                 });
-                filterProducts();
+
+                $("menuCount").innerHTML =
+                    `Menampilkan <strong>${visibleCount}</strong> dari <strong>${products.length}</strong> menu`;
+
+                $("emptyCatalog").hidden = products.length !== 0;
+                $("noResults").hidden = products.length === 0 || visibleCount !== 0;
+
+                if (products.length > 0 && visibleCount === 0) {
+                    $("noResultsTitle").textContent = favoritesOnly
+                        ? "Belum Ada Favorit yang Cocok"
+                        : "Menu Tidak Ditemukan";
+
+                    $("noResultsText").textContent = favoritesOnly
+                        ? "Simpan menu dengan ikon hati atau ubah filter pencarian."
+                        : "Coba gunakan kata kunci atau kategori yang berbeda.";
+                }
             }
 
-            function renderFavorites() {
-                let count = 0;
-                products.forEach(product => {
-                    const active = favorites.has(product.dataset.id);
-                    if (active) count++;
-                    const button = product.querySelector('.favorite-btn');
-                    button.classList.toggle('is-favorite', active);
-                    button.setAttribute('aria-pressed', String(active));
-                    button.setAttribute('aria-label', `${active ? 'Hapus' : 'Tambahkan'} ${product.dataset.name} ${active ? 'dari' : 'ke'} favorit`);
-                    button.querySelector('i').className = active ? 'bi bi-heart-fill' : 'bi bi-heart';
+            function selectCategory(categoryId) {
+                selectedCategory = String(categoryId);
+
+                categoryButtons.forEach((button) => {
+                    const isActive = button.dataset.categoryFilter === selectedCategory;
+                    button.classList.toggle("is-active", isActive);
+                    button.setAttribute("aria-pressed", String(isActive));
                 });
-                $('favoriteCount').textContent = count;
-                $('favoriteFilter').classList.toggle('active', favoritesOnly);
-                $('favoriteFilter').setAttribute('aria-pressed', String(favoritesOnly));
-                if (activeProduct) {
-                    const active = favorites.has(activeProduct.dataset.id);
-                    $('modalFavorite').textContent = active ? '♥ Hapus dari Favorit' : '♡ Tambahkan ke Favorit';
-                    $('modalFavorite').setAttribute('aria-pressed', String(active));
+            }
+
+            function sortProducts() {
+                categorySections.forEach((section) => {
+                    const grid = section.querySelector(".product-grid");
+                    if (!grid) return;
+
+                    const items = [...grid.querySelectorAll(".product-item")];
+
+                    items.sort((a, b) => {
+                        let comparison = 0;
+
+                        switch (sort.value) {
+                            case "price-asc":
+                                comparison = Number(a.dataset.price) - Number(b.dataset.price);
+                                break;
+                            case "price-desc":
+                                comparison = Number(b.dataset.price) - Number(a.dataset.price);
+                                break;
+                            case "name-asc":
+                                comparison = collator.compare(a.dataset.name, b.dataset.name);
+                                break;
+                            case "name-desc":
+                                comparison = collator.compare(b.dataset.name, a.dataset.name);
+                                break;
+                            default:
+                                comparison = originalOrder.get(a) - originalOrder.get(b);
+                        }
+
+                        return comparison || originalOrder.get(a) - originalOrder.get(b);
+                    });
+
+                    items.forEach((item) => grid.appendChild(item));
+                });
+
+                updateCatalog();
+            }
+
+            function showFavoriteToast(message) {
+                $("toastMessage").textContent = message;
+
+                if (favoriteToast) {
+                    favoriteToast.show();
                 }
             }
 
             function toggleFavorite(product) {
-                const id = product.dataset.id;
-                const added = !favorites.has(id);
-                if (added) favorites.add(id); else favorites.delete(id);
+                const productId = product.dataset.id;
+                const isAdding = !favorites.has(productId);
+
+                if (isAdding) {
+                    favorites.add(productId);
+                } else {
+                    favorites.delete(productId);
+                }
+
                 try {
                     localStorage.setItem(storageKey, JSON.stringify([...favorites]));
                     storageAvailable = true;
-                } catch (error) { storageAvailable = false; }
-                renderFavorites();
-                filterProducts();
-                $('toastMessage').textContent = `${product.dataset.name} ${added ? 'ditambahkan ke' : 'dihapus dari'} favorit.${storageAvailable ? '' : ' Perubahan hanya tersimpan selama halaman ini terbuka.'}`;
-                toast.show();
+                } catch (error) {
+                    storageAvailable = false;
+                }
+
+                updateFavoriteButtons();
+                updateCatalog();
+
+                showFavoriteToast(
+                    `${product.dataset.name} ${isAdding ? "ditambahkan ke" : "dihapus dari"} favorit.` +
+                    (storageAvailable ? "" : " Perubahan hanya tersimpan selama halaman ini terbuka.")
+                );
             }
 
-            // Use textContent for database values, not raw HTML.
-            function openDetail(product, trigger) {
+            function openProductDetail(product, trigger) {
+                if (!productModal) {
+                    return;
+                }
+
                 activeProduct = product;
                 modalTrigger = trigger;
-                $('modalProductName').textContent = product.dataset.name;
-                $('modalCategory').textContent = product.dataset.categoryName;
-                $('modalDescription').textContent = product.dataset.description.trim() || 'Menu lezat pilihan Sabana Fried Chicken.';
-                $('modalPrice').textContent = currency.format(Number(product.dataset.price));
-                const image = product.querySelector('.food-image');
-                const modalImage = $('modalImage');
-                modalImage.classList.add('d-none');
-                $('modalPlaceholder').classList.remove('d-none');
-                modalImage.alt = product.dataset.name;
-                if (image && image.style.display !== 'none') {
-                    modalImage.src = image.getAttribute('src');
-                    if (modalImage.complete && modalImage.naturalWidth) {
-                        modalImage.classList.remove('d-none');
-                        $('modalPlaceholder').classList.add('d-none');
+
+                $("modalProductName").textContent = product.dataset.name || "Detail Menu";
+                $("modalCategory").textContent = product.dataset.categoryName || "";
+                $("modalDescription").textContent =
+                    product.dataset.description?.trim() || "Menu pilihan Sabana Fried Chicken.";
+                $("modalPrice").textContent = currency.format(Number(product.dataset.price || 0));
+
+                const modalImage = $("modalImage");
+                const modalPlaceholder = $("modalPlaceholder");
+                const productImage = product.querySelector(".food-image");
+
+                modalImage.classList.add("d-none");
+                modalPlaceholder.classList.remove("d-none");
+                modalImage.alt = product.dataset.name || "Foto produk";
+
+                if (productImage && productImage.dataset.failed !== "true" && productImage.getAttribute("src")) {
+                    modalImage.src = productImage.src;
+
+                    if (modalImage.complete && modalImage.naturalWidth > 0) {
+                        modalImage.classList.remove("d-none");
+                        modalPlaceholder.classList.add("d-none");
                     }
-                } else { modalImage.removeAttribute('src'); }
-                renderFavorites();
+                } else {
+                    modalImage.removeAttribute("src");
+                }
+
+                updateModalFavoriteButton();
                 productModal.show(trigger);
             }
 
-            $('modalImage').addEventListener('load', () => {
-                $('modalImage').classList.remove('d-none');
-                $('modalPlaceholder').classList.add('d-none');
+            $("modalImage").addEventListener("load", () => {
+                $("modalImage").classList.remove("d-none");
+                $("modalPlaceholder").classList.add("d-none");
             });
-            $('modalImage').addEventListener('error', () => {
-                $('modalImage').classList.add('d-none');
-                $('modalPlaceholder').classList.remove('d-none');
+
+            $("modalImage").addEventListener("error", () => {
+                $("modalImage").classList.add("d-none");
+                $("modalPlaceholder").classList.remove("d-none");
             });
-            $('productModal').addEventListener('hidden.bs.modal', () => {
-                if (modalTrigger && modalTrigger.getClientRects().length) modalTrigger.focus();
-                else $('favoriteFilter').focus();
+
+            $("productModal").addEventListener("hidden.bs.modal", () => {
+                if (modalTrigger && modalTrigger.isConnected && !modalTrigger.closest("[hidden]")) {
+                    modalTrigger.focus();
+                } else {
+                    $("favoriteFilter").focus();
+                }
+
                 modalTrigger = null;
                 activeProduct = null;
             });
-            $('modalFavorite').addEventListener('click', () => { if (activeProduct) toggleFavorite(activeProduct); });
-            products.forEach(product => {
-                product.querySelector('.favorite-btn').addEventListener('click', () => toggleFavorite(product));
-                product.querySelector('.detail-btn').addEventListener('click', event => openDetail(product, event.currentTarget));
+
+            // Event untuk tombol favorit dan detail di setiap kartu produk.
+            products.forEach((product) => {
+                product.querySelector(".favorite-btn")?.addEventListener("click", () => {
+                    toggleFavorite(product);
+                });
+
+                product.querySelector(".detail-btn")?.addEventListener("click", (event) => {
+                    openProductDetail(product, event.currentTarget);
+                });
             });
-            buttons.forEach(button => button.addEventListener('click', () => { selectCategory(button.dataset.category); filterProducts(); }));
-            $('favoriteFilter').addEventListener('click', () => { favoritesOnly = !favoritesOnly; renderFavorites(); filterProducts(); });
-            search.addEventListener('input', filterProducts);
-            search.addEventListener('keydown', event => { if (event.key === 'Escape') { search.value = ''; filterProducts(); } });
-            $('clearSearch').addEventListener('click', () => { search.value = ''; filterProducts(); search.focus(); });
-            sort.addEventListener('change', sortProducts);
+
+            $("modalFavorite").addEventListener("click", () => {
+                if (activeProduct) toggleFavorite(activeProduct);
+            });
+
+            // Event filter kategori.
+            categoryButtons.forEach((button) => {
+                button.addEventListener("click", () => {
+                    selectCategory(button.dataset.categoryFilter);
+                    updateCatalog();
+                });
+            });
+
+            // Event pencarian, pengurutan, favorit, dan reset.
+            search.addEventListener("input", updateCatalog);
+
+            search.addEventListener("keydown", (event) => {
+                if (event.key === "Escape") {
+                    search.value = "";
+                    updateCatalog();
+                }
+            });
+
+            $("clearSearch").addEventListener("click", () => {
+                search.value = "";
+                updateCatalog();
+                search.focus();
+            });
+
+            sort.addEventListener("change", sortProducts);
+
+            $("favoriteFilter").addEventListener("click", () => {
+                favoritesOnly = !favoritesOnly;
+                updateFavoriteButtons();
+                updateCatalog();
+            });
 
             function resetFilters() {
-                search.value = '';
-                sort.value = 'default';
+                search.value = "";
+                sort.value = "default";
                 favoritesOnly = false;
-                selectCategory('all');
-                renderFavorites();
+                selectCategory("all");
+                updateFavoriteButtons();
                 sortProducts();
+                updateCatalog();
             }
-            $('resetFilters').addEventListener('click', resetFilters);
-            $('emptyReset').addEventListener('click', resetFilters);
 
-            // Reveal on scroll, with a fallback for older browsers.
-            if ('IntersectionObserver' in window) {
-                const observer = new IntersectionObserver(entries => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) { animateCard(entry.target); observer.unobserve(entry.target); }
-                    });
-                }, { threshold: 0.12 });
-                products.forEach(product => observer.observe(product));
-            }
-            function handleScroll() {
-                navbar.classList.toggle('is-scrolled', window.scrollY > 10);
-                $('backToTop').classList.toggle('show', window.scrollY > 350);
-            }
-            window.addEventListener('scroll', handleScroll, { passive: true });
-            $('backToTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' }));
+            $("resetFilters").addEventListener("click", resetFilters);
+            $("emptyReset").addEventListener("click", resetFilters);
 
-            renderFavorites();
-            filterProducts();
-            handleScroll();
+            // Inisialisasi tampilan pertama.
+            updateFavoriteButtons();
+            updateCatalog();
+            sortProducts();
         });
     </script>
-
 </body>
 </html>

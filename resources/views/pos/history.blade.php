@@ -19,6 +19,12 @@
             Export Excel
         </a>
 
+        <a href="{{ route('pos.history.export.pdf', request()->except('page')) }}"
+        class="btn btn-danger">
+            <i class="bi bi-file-earmark-pdf me-1"></i>
+            Download PDF
+        </a>
+
         <a class="btn btn-sabana" href="{{ route('pos.index') }}">
             <i class="bi bi-cart3 me-1"></i>
             Kembali ke Kasir

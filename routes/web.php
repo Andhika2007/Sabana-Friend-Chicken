@@ -152,6 +152,7 @@ Route::middleware('auth')->group(function () {
 
 
 
+
         /*
         |--------------------------------------------------------------------------
         | POS TAHAP 3 - QR DEMO & RIWAYAT
@@ -183,6 +184,12 @@ Route::middleware('auth')->group(function () {
             SalesHistoryExportController::class,
             'export'
         ])->name('pos.history.export');
+
+        Route::get('pos/history/export/pdf', [
+            SalesHistoryExportController::class,
+            'exportPdf'
+        ])->name('pos.history.export.pdf');
+
 
 
 
