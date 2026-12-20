@@ -1,72 +1,112 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-
-    <title>Laporan Riwayat Penjualan</title>
+    <title>Laporan Riwayat Penjualan - Sabana Friend Chicken</title>
 
     <style>
         @page {
             size: A4 landscape;
-            margin: 30px 30px 45px 30px;
+            margin: 25px;
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
             font-family: DejaVu Sans, sans-serif;
             font-size: 10px;
-            color: #374151;
+            color: #333333;
+            margin: 0;
         }
 
         .header {
-            border-bottom: 3px solid #1E3A5F;
-            padding-bottom: 12px;
-            margin-bottom: 18px;
+            background-color: #A61E22;
+            color: white;
+            padding: 18px 20px;
+            border-radius: 5px;
         }
 
-        .title {
+        .brand {
             font-size: 20px;
             font-weight: bold;
-            color: #1E3A5F;
-            margin: 0 0 5px;
+            margin-bottom: 5px;
         }
 
         .subtitle {
             font-size: 10px;
-            color: #6B7280;
+            color: #FFF4C7;
         }
 
-        .info {
-            margin-bottom: 15px;
-            font-size: 10px;
+        .report-title {
+            margin-top: 22px;
+            margin-bottom: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #A61E22;
+        }
+
+        .report-info {
+            color: #666666;
+            margin-bottom: 16px;
             line-height: 1.7;
         }
 
-        table {
+        .summary-table {
+            width: 100%;
+            margin-bottom: 18px;
+            border-collapse: collapse;
+        }
+
+        .summary-table td {
+            width: 33.33%;
+            padding: 12px;
+            background-color: #FFF4C7;
+            border: 1px solid #F0E2AE;
+        }
+
+        .summary-label {
+            color: #777777;
+            font-size: 9px;
+        }
+
+        .summary-value {
+            font-size: 15px;
+            font-weight: bold;
+            color: #A61E22;
+            margin-top: 5px;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: bold;
+            color: #A61E22;
+            margin-bottom: 8px;
+        }
+
+        .sales-table {
             width: 100%;
             border-collapse: collapse;
         }
 
-        thead {
-            display: table-header-group;
-        }
-
-        th {
-            background-color: #1E3A5F;
+        .sales-table th {
+            background-color: #A61E22;
             color: white;
-            font-weight: bold;
-            padding: 10px 7px;
+            padding: 9px 7px;
             text-align: center;
-            border: 1px solid #1E3A5F;
+            font-size: 9px;
         }
 
-        td {
+        .sales-table td {
             padding: 8px 7px;
-            border: 1px solid #D1D5DB;
-            vertical-align: middle;
+            border-bottom: 1px solid #E8E1D5;
+            font-size: 9px;
         }
 
-        tr:nth-child(even) {
-            background-color: #F3F6FA;
+        .sales-table tbody tr:nth-child(even) {
+            background-color: #FFFCF2;
         }
 
         .center {
@@ -79,40 +119,23 @@
 
         .status {
             font-weight: bold;
-        }
-
-        .completed {
-            color: #15803D;
-        }
-
-        .pending {
-            color: #B45309;
-        }
-
-        .cancelled {
-            color: #6B7280;
+            color: #A61E22;
         }
 
         .total-row td {
-            background-color: #1E3A5F;
-            color: white;
+            background-color: #FFF4C7;
             font-weight: bold;
-            padding: 11px 8px;
-            font-size: 11px;
+            color: #A61E22;
+            border-top: 2px solid #A61E22;
         }
 
         .footer {
-            position: fixed;
-            bottom: -30px;
-            left: 0;
-            right: 0;
+            margin-top: 20px;
+            padding-top: 8px;
+            border-top: 1px solid #E5DCC5;
+            font-size: 8px;
+            color: #777777;
             text-align: center;
-            font-size: 9px;
-            color: #6B7280;
-        }
-
-        .page-number:after {
-            content: counter(page);
         }
     </style>
 </head>
@@ -120,59 +143,78 @@
 <body>
 
     <div class="header">
-        <div class="title">
-            LAPORAN RIWAYAT PENJUALAN
-        </div>
-
+        <div class="brand">SABANA FRIEND CHICKEN</div>
         <div class="subtitle">
-            Laporan transaksi penjualan Sabana Friend Chicken
+            Sales Management System
         </div>
     </div>
 
-    <div class="info">
-        <strong>Tanggal Cetak:</strong>
-        {{ $printedAt->format('d/m/Y H:i') }}
-        <br>
-
-        <strong>Periode:</strong>
-        {{ ucfirst($filters['period'] ?? 'all') }}
-        <br>
-
-        <strong>Status:</strong>
-        {{ $filters['status'] ?? 'Semua Status' }}
-        <br>
-
-        <strong>Jumlah Transaksi:</strong>
-        {{ $sales->count() }} transaksi
+    <div class="report-title">
+        LAPORAN RIWAYAT PENJUALAN
     </div>
 
-    <table>
+    <div class="report-info">
+        Periode:
+        {{ $startDate ?? 'Semua Periode' }}
+        sampai
+        {{ $endDate ?? 'Sekarang' }}
+        <br>
+        Dicetak pada: {{ now()->format('d-m-Y H:i') }}
+    </div>
+
+    <table class="summary-table">
+        <tr>
+            <td>
+                <div class="summary-label">Total Transaksi</div>
+                <div class="summary-value">
+                    {{ $totalTransactions ?? 0 }}
+                </div>
+            </td>
+
+            <td>
+                <div class="summary-label">Total Penjualan</div>
+                <div class="summary-value">
+                    Rp {{ number_format($totalSales ?? 0, 0, ',', '.') }}
+                </div>
+            </td>
+
+            <td>
+                <div class="summary-label">Status Laporan</div>
+                <div class="summary-value">
+                    {{ $status ?? 'Semua Status' }}
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <div class="section-title">
+        Detail Transaksi
+    </div>
+
+    <table class="sales-table">
         <thead>
             <tr>
-                <th width="5%">No.</th>
-                <th width="19%">Nomor Transaksi</th>
-                <th width="17%">Tanggal Transaksi</th>
-                <th width="16%">Kasir</th>
-                <th width="17%">Metode Pembayaran</th>
-                <th width="11%">Status</th>
-                <th width="15%">Total Penjualan</th>
+                <th>No.</th>
+                <th>Kode Transaksi</th>
+                <th>Tanggal</th>
+                <th>Kasir</th>
+                <th>Metode Pembayaran</th>
+                <th>Status</th>
+                <th>Total</th>
             </tr>
         </thead>
 
         <tbody>
-            @forelse($sales as $index => $sale)
-
+            @forelse ($sales as $index => $sale)
                 <tr>
-                    <td class="center">
-                        {{ $index + 1 }}
-                    </td>
+                    <td class="center">{{ $index + 1 }}</td>
 
                     <td>
-                        {{ $sale->transaction_code }}
+                        {{ $sale->transaction_code ?? '-' }}
                     </td>
 
                     <td class="center">
-                        {{ \Carbon\Carbon::parse($sale->transaction_date)->format('d/m/Y H:i') }}
+                        {{ $sale->transaction_date ?? '-' }}
                     </td>
 
                     <td>
@@ -180,65 +222,43 @@
                     </td>
 
                     <td class="center">
-                        @if($sale->payment_method === 'midtrans')
-                            Midtrans Sandbox
-                        @elseif($sale->payment_method === 'qr_demo')
-                            QR Demo
-                        @elseif($sale->payment_method === 'cash')
-                            Cash
-                        @else
-                            -
-                        @endif
+                        {{ $sale->payment_method ?? '-' }}
                     </td>
 
-                    <td class="center status
-                        {{ $sale->status === 'completed'
-                            ? 'completed'
-                            : ($sale->status === 'pending'
-                                ? 'pending'
-                                : 'cancelled') }}">
-
-                        @if($sale->status === 'completed')
-                            Selesai
-                        @elseif($sale->status === 'pending')
-                            Pending
-                        @elseif($sale->status === 'cancelled')
-                            Dibatalkan
-                        @else
-                            {{ ucfirst($sale->status) }}
-                        @endif
+                    <td class="center status">
+                        {{ ucfirst($sale->status ?? '-') }}
                     </td>
 
                     <td class="right">
-                        Rp {{ number_format($sale->total_price, 0, ',', '.') }}
+                        Rp {{ number_format($sale->total_price ?? 0, 0, ',', '.') }}
                     </td>
                 </tr>
-
             @empty
-
                 <tr>
                     <td colspan="7" class="center">
-                        Tidak ada transaksi yang ditemukan.
+                        Tidak ada transaksi pada periode ini.
                     </td>
                 </tr>
-
             @endforelse
-
-            <tr class="total-row">
-                <td colspan="6" class="right">
-                    TOTAL PENJUALAN
-                </td>
-
-                <td class="right">
-                    Rp {{ number_format($totalSales, 0, ',', '.') }}
-                </td>
-            </tr>
         </tbody>
+
+        @if (count($sales) > 0)
+            <tfoot>
+                <tr class="total-row">
+                    <td colspan="6" class="right">
+                        TOTAL PENJUALAN
+                    </td>
+
+                    <td class="right">
+                        Rp {{ number_format($totalSales ?? 0, 0, ',', '.') }}
+                    </td>
+                </tr>
+            </tfoot>
+        @endif
     </table>
 
     <div class="footer">
-        Laporan Riwayat Penjualan -
-        Halaman <span class="page-number"></span>
+        Sabana Friend Chicken | Laporan 
     </div>
 
 </body>
