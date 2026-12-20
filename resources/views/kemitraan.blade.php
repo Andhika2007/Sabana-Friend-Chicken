@@ -396,9 +396,8 @@
 </head>
 <body>
     <div class="announcement">
-        Paket Kemitraan Sabana Fried Chicken resmi dibuka.
-        <a href="{{ route('dashboard') }}">Masuk ke dashboard <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-    </div>
+        Paket Kemitraan Sabana Fried Chicken Minangkabau.
+     </div>
 
     <header>
         <nav class="navbar navbar-expand-lg site-navbar" aria-label="Navigasi kemitraan">
