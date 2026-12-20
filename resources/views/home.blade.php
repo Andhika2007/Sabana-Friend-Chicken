@@ -1036,7 +1036,7 @@
                         <li class="nav-item"><a class="nav-link" href="#beranda">Beranda</a></li>
                         <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
                         <li class="nav-item"><a class="nav-link" href="#tentang">Tentang Kami</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#kemitraan">Kemitraan</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('kemitraan') }}">Kemitraan</a></li>
                         <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
                         <li class="nav-item"><a class="nav-link" href="#hubungi">Kontak</a></li>
                     </ul>
