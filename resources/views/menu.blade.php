@@ -82,8 +82,19 @@
             font-weight: 800;
         }
 
-        .site-navbar {
+        /* Header harus sticky, bukan hanya navbar di dalam header. */
+        body > header {
             position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+
+        @supports (overflow: clip) {
+            body { overflow-x: clip; }
+        }
+
+        .site-navbar {
+            position: relative;
             top: 0;
             z-index: 1030;
             padding: 13px 0;
@@ -996,6 +1007,78 @@
             .hero-actions > a { width: 100%; }
         }
 
+
+        /* ANIMASI MENU: ringan, konsisten dengan halaman beranda. */
+        @keyframes sabana-menu-enter {
+            from { opacity: 0; translate: 0 18px; }
+            to { opacity: 1; translate: 0 0; }
+        }
+
+        @keyframes sabana-menu-hero {
+            from { opacity: 0; scale: .92; translate: 0 14px; }
+            to { opacity: 1; scale: 1; translate: 0 0; }
+        }
+
+        @keyframes sabana-menu-float {
+            0%, 100% { translate: 0 0; }
+            50% { translate: 0 -8px; }
+        }
+
+        @keyframes sabana-heart-pop {
+            0%, 100% { scale: 1; }
+            40% { scale: 1.25; }
+            70% { scale: .94; }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .hero-copy > .eyebrow,
+            .hero-copy > .hero-title,
+            .hero-copy > .hero-subtitle,
+            .hero-copy > .hero-actions {
+                animation: sabana-menu-enter .65s cubic-bezier(.22,1,.36,1) backwards;
+            }
+            .hero-copy > .hero-title { animation-delay: .10s; }
+            .hero-copy > .hero-subtitle { animation-delay: .20s; }
+            .hero-copy > .hero-actions { animation-delay: .30s; }
+            .hero-visual {
+                animation: sabana-menu-hero .85s cubic-bezier(.22,1,.36,1) .15s backwards;
+            }
+            .hero-note { animation: sabana-menu-float 2s ease-in-out 1s 2; }
+            .hero-sticker { animation: sabana-menu-float 1.9s ease-in-out 1.2s 2; }
+            .favorite-btn.is-favorite i,
+            .modal-favorite.is-favorite i { animation: sabana-heart-pop .38s ease-out; }
+            .product-modal.show .modal-product-content {
+                animation: sabana-menu-enter .35s cubic-bezier(.22,1,.36,1);
+            }
+            .empty-state:not([hidden]) { animation: sabana-menu-enter .35s ease-out; }
+            .search-box input, .sort-select, .reset-btn {
+                transition: border-color .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+            }
+            .btn-brand i, .btn-outline-brand i, .detail-btn i, .footer-link, .brand-mark {
+                transition: translate .22s ease, rotate .22s ease, scale .22s ease, color .2s ease;
+            }
+            .btn-brand:active, .btn-outline-brand:active, .detail-btn:active { scale: .97; }
+            @media (hover: hover) and (pointer: fine) {
+                .btn-brand:hover i, .btn-outline-brand:hover i, .detail-btn:hover i { translate: 3px 0; }
+                .navbar-brand:hover .brand-mark { scale: 1.08; rotate: 8deg; }
+                .footer-link:hover { translate: 3px 0; }
+            }
+        }
+
+        /* Jaga harga dan tombol detail agar tidak bertumpuk pada layar sempit. */
+        .food-title { overflow-wrap: anywhere; }
+        .food-bottom { flex-wrap: wrap; }
+        @media (max-width: 575.98px) {
+            .food-bottom { align-items: flex-start; flex-direction: column; }
+            .detail-btn { width: 100%; }
+            .food-price { white-space: normal; overflow-wrap: anywhere; }
+        }
+
+        @media print {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            body > header { position: static; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             *, *::before, *::after {
@@ -1035,7 +1118,7 @@
                     <ul class="navbar-nav mx-auto my-3 my-lg-0">
                         <li class="nav-item"><a class="nav-link" href="{{ route('home') }}">Beranda</a></li>
                         <li class="nav-item"><a class="nav-link active" href="{{ route('menu') }}" aria-current="page">Menu</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#news">News</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#tentang">Tentang Kami</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#kemitraan">Kemitraan</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#hubungi">Hubungi Kami</a></li>
                     </ul>
@@ -1051,7 +1134,7 @@
         </nav>
     </header>
 
-    <main id="konten-utama">
+    <main id="konten-utama" tabindex="-1">
         <section class="hero-wrap" aria-labelledby="hero-title">
             <div class="container">
                 <div class="menu-hero">
@@ -1154,9 +1237,9 @@
                             Favorit (<span id="favoriteCount">0</span>)
                         </button>
 
-                        <label class="visually-hidden" for="sortMenu">Urutkan menu</label>
-                        <select id="sortMenu" class="sort-select">
-                            <option value="default">Urutan awal</option>
+                        <label class="visually-hidden" for="sortMenu">Urutkan menu dalam setiap kategori</label>
+                        <select id="sortMenu" class="sort-select" title="Pengurutan berlaku dalam setiap kategori">
+                            <option value="default">Urutan awal kategori</option>
                             <option value="price-asc">Harga terendah</option>
                             <option value="price-desc">Harga tertinggi</option>
                             <option value="name-asc">Nama A–Z</option>
@@ -1237,7 +1320,7 @@
 
                                                     <p class="food-description">
                                                         {{ $product->description
-                                                            ? Str::limit($product->description, 90)
+                                                            ? \Illuminate\Support\Str::limit($product->description, 90)
                                                             : 'Menu pilihan Sabana Fried Chicken.' }}
                                                     </p>
 
@@ -1295,7 +1378,7 @@
                     <h2 class="footer-title">Jelajahi</h2>
                     <a href="{{ route('home') }}" class="footer-link">Beranda</a>
                     <a href="{{ route('menu') }}" class="footer-link">Menu</a>
-                    <a href="{{ route('home') }}#news" class="footer-link">News</a>
+                    <a href="{{ route('home') }}#tentang" class="footer-link">Tentang Kami</a>
                     <a href="{{ route('home') }}#kemitraan" class="footer-link">Kemitraan</a>
                 </div>
 
@@ -1339,7 +1422,7 @@
                 </div>
 
                 <div class="modal-product-media">
-                    <img id="modalImage" class="d-none" src="" alt="">
+                    <img id="modalImage" class="d-none" alt="">
                     <div id="modalPlaceholder" class="image-fallback" aria-hidden="true">
                         <i class="bi bi-egg-fried"></i>
                     </div>
@@ -1375,6 +1458,8 @@
         </div>
     </div>
 
+    <div id="favoriteStatus" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+
     <button type="button" id="backToTop" class="back-to-top" aria-label="Kembali ke atas" title="Kembali ke atas">
         <i class="bi bi-arrow-up" aria-hidden="true"></i>
     </button>
@@ -1404,6 +1489,63 @@
             const collator = new Intl.Collator("id", { sensitivity: "base", numeric: true });
             const originalOrder = new Map(products.map((product, index) => [product, index]));
 
+            // Efek muncul saat masuk viewport, tanpa menyembunyikan konten terlebih dahulu.
+            const runningAnimations = new Map();
+            let catalogReady = false;
+            const inViewport = (element) => {
+                if (!element.getClientRects().length) return false;
+                const rect = element.getBoundingClientRect();
+                return rect.bottom > 0 && rect.top < window.innerHeight;
+            };
+
+            function enterMotion(element, delay = 0, distance = 16) {
+                if (!element || reduceMotion.matches || typeof element.animate !== "function"
+                    || element.matches(":focus-within") || !inViewport(element)) return;
+                runningAnimations.get(element)?.cancel();
+                const animation = element.animate(
+                    [{ opacity: .22, transform: "translateY(" + distance + "px)" },
+                     { opacity: 1, transform: "translateY(0)" }],
+                    { duration: 440, delay: Math.min(delay, 200),
+                      easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }
+                );
+                runningAnimations.set(element, animation);
+                const cleanup = () => {
+                    if (runningAnimations.get(element) === animation) runningAnimations.delete(element);
+                };
+                animation.addEventListener("finish", cleanup, { once: true });
+                animation.addEventListener("cancel", cleanup, { once: true });
+            }
+
+            let scrollObserver;
+            function initScrollMotion() {
+                if (reduceMotion.matches || !("IntersectionObserver" in window)) return;
+                scrollObserver = new IntersectionObserver((entries) => {
+                    let index = 0;
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting) return;
+                        scrollObserver.unobserve(entry.target);
+                        if (!runningAnimations.has(entry.target)) enterMotion(entry.target, index++ * 45);
+                    });
+                }, { threshold: 0.08 });
+                document.querySelectorAll(".section-heading, .menu-controls, .menu-toolbar, .category-heading-row, .product-item, .site-footer .row > div")
+                    .forEach((element) => {
+                        scrollObserver.observe(element);
+                        element.addEventListener("focusin", () => {
+                            scrollObserver.unobserve(element);
+                            runningAnimations.get(element)?.cancel();
+                        });
+                    });
+            }
+
+            reduceMotion.addEventListener?.("change", (event) => {
+                if (event.matches) {
+                    scrollObserver?.disconnect();
+                    runningAnimations.forEach((animation) => animation.cancel());
+                    runningAnimations.clear();
+                }
+            });
+
+
             let selectedCategory = "all";
             let favoritesOnly = false;
             let favorites = new Set();
@@ -1430,12 +1572,14 @@
 
             // Tampilkan placeholder jika gambar produk tidak ditemukan.
             document.querySelectorAll(".food-image").forEach((image) => {
-                image.addEventListener("error", () => {
+                const showFallback = () => {
                     image.classList.add("d-none");
                     const fallback = image.parentElement.querySelector(".image-fallback");
                     fallback?.classList.remove("d-none");
                     image.dataset.failed = "true";
-                }, { once: true });
+                };
+                image.addEventListener("error", showFallback, { once: true });
+                if (image.complete && image.naturalWidth === 0) showFallback();
             });
 
             // Navbar sticky dan tombol kembali ke atas.
@@ -1514,6 +1658,7 @@
             function updateCatalog() {
                 const keywords = normalize(search.value).split(/\s+/).filter(Boolean);
                 let visibleCount = 0;
+                const newlyVisible = [];
 
                 $("clearSearch").hidden = search.value.length === 0;
 
@@ -1533,16 +1678,31 @@
                         const matchesFavorite = !favoritesOnly || favorites.has(product.dataset.id);
                         const isVisible = sectionMatches && matchesSearch && matchesFavorite;
 
+                        const wasHidden = product.hidden || section.hidden;
                         product.hidden = !isVisible;
+                        if (!isVisible) runningAnimations.get(product)?.cancel();
 
                         if (isVisible) {
+                            if (wasHidden) newlyVisible.push(product);
                             sectionVisibleCount += 1;
                             visibleCount += 1;
                         }
                     });
 
                     section.hidden = sectionVisibleCount === 0;
+                    const total = section.querySelectorAll(".product-item").length;
+                    const countLabel = section.querySelector(".category-total");
+                    if (countLabel) countLabel.textContent = sectionVisibleCount === total
+                        ? total + " produk"
+                        : sectionVisibleCount + " dari " + total + " produk";
                 });
+
+                if (catalogReady) {
+                    newlyVisible.filter(inViewport).forEach((item, index) => {
+                        scrollObserver?.unobserve(item);
+                        enterMotion(item, index * 35, 10);
+                    });
+                }
 
                 $("menuCount").innerHTML =
                     `Menampilkan <strong>${visibleCount}</strong> dari <strong>${products.length}</strong> menu`;
@@ -1605,6 +1765,12 @@
                 });
 
                 updateCatalog();
+                if (catalogReady) {
+                    products.filter((item) => !item.hidden && inViewport(item)).forEach((item, index) => {
+                        scrollObserver?.unobserve(item);
+                        enterMotion(item, index * 25, 8);
+                    });
+                }
             }
 
             function showFavoriteToast(message) {
@@ -1612,6 +1778,8 @@
 
                 if (favoriteToast) {
                     favoriteToast.show();
+                } else {
+                    $("favoriteStatus").textContent = message;
                 }
             }
 
@@ -1633,7 +1801,9 @@
                 }
 
                 updateFavoriteButtons();
+                const hadFocus = product.contains(document.activeElement);
                 updateCatalog();
+                if (hadFocus && product.hidden) $("favoriteFilter").focus();
 
                 showFavoriteToast(
                     `${product.dataset.name} ${isAdding ? "ditambahkan ke" : "dihapus dari"} favorit.` +
@@ -1753,7 +1923,6 @@
                 selectCategory("all");
                 updateFavoriteButtons();
                 sortProducts();
-                updateCatalog();
             }
 
             $("resetFilters").addEventListener("click", resetFilters);
@@ -1761,8 +1930,9 @@
 
             // Inisialisasi tampilan pertama.
             updateFavoriteButtons();
-            updateCatalog();
             sortProducts();
+            catalogReady = true;
+            initScrollMotion();
         });
     </script>
 </body>

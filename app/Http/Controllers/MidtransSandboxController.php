@@ -58,6 +58,65 @@ class MidtransSandboxController extends Controller
                 : 'Status pembayaran: '.$result);
     }
 
+    /**
+     * Membatalkan transaksi yang masih pending.
+     */
+    public function cancel(Request $request, int $transaction): RedirectResponse
+    {
+        $sale = DB::table('transactions')
+            ->where('id', $transaction)
+            ->first();
+
+        abort_unless($sale !== null, 404);
+
+        // Validasi kepemilikan transaksi
+        abort_unless(
+            (int) $sale->user_id === (int) $request->user()->id
+            || $request->user()->isOwner(),
+            403
+        );
+
+        $payment = DB::table('payments')
+            ->where('transaction_id', $transaction)
+            ->where('payment_method', 'midtrans')
+            ->first();
+
+        abort_unless($payment !== null, 404);
+
+        // Pastikan transaksi masih pending
+        if (
+            $sale->status !== 'pending'
+            || $payment->payment_status !== 'pending'
+        ) {
+            return redirect()
+                ->route('pos.midtrans.show', ['transaction' => $transaction])
+                ->with('error', 'Transaksi tidak dapat dibatalkan karena statusnya sudah berubah.');
+        }
+
+        DB::transaction(function () use ($transaction) {
+            DB::table('transactions')
+                ->where('id', $transaction)
+                ->where('status', 'pending')
+                ->update([
+                    'status' => 'cancelled',
+                    'updated_at' => now(),
+                ]);
+
+            DB::table('payments')
+                ->where('transaction_id', $transaction)
+                ->where('payment_method', 'midtrans')
+                ->where('payment_status', 'pending')
+                ->update([
+                    'payment_status' => 'cancelled',
+                    'updated_at' => now(),
+                ]);
+        });
+
+        return redirect()
+            ->route('pos.midtrans.show', ['transaction' => $transaction])
+            ->with('info', 'Transaksi berhasil dibatalkan.');
+    }
+
     /** Endpoint publik; keamanan dari signature Midtrans, bukan sesi login. */
     public function notification(Request $request, MidtransSandboxService $service): JsonResponse
     {

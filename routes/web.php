@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -18,6 +17,8 @@ use App\Http\Controllers\SalesHistoryController;
 use App\Http\Controllers\MidtransSandboxController;
 use Illuminate\Support\Facades\Http;
 use App\Http\Controllers\SalesHistoryExportController;
+use App\Models\Category;
+
 
 Route::get('/test-midtrans-connection', function () {
     try {
@@ -55,8 +56,11 @@ Route::pattern('product', '[0-9]+');
 | Halaman yang dapat diakses tanpa login.
 */
 
-Route::view('/', 'home')
-    ->name('home');
+Route::get('/', function () {
+    $categories = Category::with('products')->get();
+
+    return view('home', compact('categories'));
+})->name('home');
 
 Route::get('/menu', [MenuController::class, 'index'])
     ->name('menu');
@@ -95,6 +99,8 @@ Route::post('/pos/qr/scan/{token}/confirm', [
     ->where('token', '[a-f0-9]{64}')
     ->middleware('throttle:10,1')
     ->name('pos.qr.confirm');
+
+
 
 
 
@@ -142,6 +148,11 @@ Route::middleware('auth')->group(function () {
             ->whereNumber('transaction')
             ->name('pos.midtrans.show');
 
+        Route::post(
+            '/pos/midtrans/{transaction}/cancel',
+            [MidtransSandboxController::class, 'cancel']
+        )->name('pos.midtrans.cancel');
+
         Route::post('/pos/midtrans/{transaction}/check', [
             MidtransSandboxController::class,
             'check'
@@ -178,6 +189,12 @@ Route::middleware('auth')->group(function () {
             SalesHistoryController::class,
             'index'
         ])->name('pos.history');
+
+        // Dashboard pemantauan penjualan (owner dan staff).
+        Route::get('/pos/data-penjualan', [
+            SalesHistoryController::class,
+            'salesData'
+        ])->name('pos.sales-data');
 
         // Download laporan penjualan Excel
         Route::get('/pos/history/export', [
@@ -248,6 +265,8 @@ Route::middleware('auth')->group(function () {
                 Route::post('/clear', [PosController::class, 'clear'])
                     ->name('clear');
             });
+
+
 
 
 

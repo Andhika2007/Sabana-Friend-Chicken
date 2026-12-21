@@ -25,10 +25,26 @@
     @elseif($sale->status === 'pending' && $payment->payment_status === 'pending')
         <p class="text-muted">Klik tombol pembayaran untuk membuka pilihan metode Sandbox pada Midtrans Snap.</p>
         <button id="pay-midtrans" type="button" class="btn btn-sabana w-100 mb-3">Buka Midtrans Snap Sandbox</button>
-        <form method="POST" action="{{ route('pos.midtrans.check', $sale->id) }}">
+        <div class="d-flex flex-column gap-2">
+        <form method="POST"
+            action="{{ route('pos.midtrans.check', $sale->id) }}">
             @csrf
-            <button type="submit" class="btn btn-outline-secondary w-100">Periksa Status Pembayaran</button>
+            <button type="submit" class="btn btn-outline-secondary w-100">
+                Periksa Status Pembayaran
+            </button>
         </form>
+
+        <form method="POST"
+            action="{{ route('pos.midtrans.cancel', $sale->id) }}"
+            onsubmit="return confirm('Apakah Anda yakin ingin membatalkan transaksi ini?');">
+            @csrf
+
+            <button type="submit" class="btn btn-outline-danger w-100">
+                <i class="bi bi-x-circle me-1"></i>
+                Batalkan Pembayaran
+            </button>
+        </form>
+    </div>
         <p class="small text-muted mt-3 mb-0">Status pembayaran dari browser tidak dianggap berhasil sebelum diverifikasi oleh server. Jika popup selesai, gunakan tombol Periksa Status.</p>
     @else
         <div class="alert alert-secondary">Transaksi ini sudah tidak menerima pembayaran. Buat transaksi baru dari kasir.</div>

@@ -73,6 +73,12 @@
                     'icon' => 'bi-receipt',
                     'active' => 'pos.history',
                 ],
+                [
+                    'label' => 'Data Penjualan',
+                    'route' => 'pos.sales-data',
+                    'icon' => 'bi-graph-up-arrow',
+                    'active' => 'pos.sales-data',
+                ],
             ],
         ],
         [

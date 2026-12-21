@@ -83,8 +83,13 @@
             margin-left: 5px;
         }
 
+        body > header { position: sticky; top: 0; z-index: 1030; }
+        @supports (overflow: clip) {
+            body { overflow-x: clip; }
+        }
+
         .site-navbar {
-            position: sticky;
+            position: relative;
             top: 0;
             z-index: 1030;
             padding: 14px 0;
@@ -520,7 +525,24 @@
             font-weight: 800;
         }
 
-        .menu-card-body { padding: 19px; }
+        [hidden] { display: none !important; }
+        .menu-card { display: flex; flex-direction: column; }
+        .menu-card-body { padding: 19px; flex: 1; display: flex; flex-direction: column; }
+        .menu-card h3 { overflow-wrap: anywhere; }
+        .menu-card-bottom { margin-top: auto; flex-wrap: wrap; }
+        .menu-image-fallback {
+            width: 100%; height: 100%; display: grid; place-items: center;
+            color: var(--brand); background: var(--cream-2); font-size: 3rem;
+        }
+        .menu-tag {
+            max-width: calc(100% - 26px); overflow: hidden;
+            white-space: nowrap; text-overflow: ellipsis;
+        }
+        .modal-menu-media {
+            height: 230px; background: var(--cream-2); border-radius: 15px; overflow: hidden;
+        }
+        .modal-menu-media img { height: 100%; width: 100%; object-fit: cover; }
+        #productModalDescription { white-space: pre-wrap; overflow-wrap: anywhere; }
 
         .menu-card h3 {
             margin: 0 0 7px;
@@ -996,6 +1018,113 @@
             .back-to-top { right: 15px; bottom: 15px; }
         }
 
+
+        /* ANIMASI TAMBAHAN: gerakan ringan, tanpa library tambahan. */
+        @keyframes sabana-enter {
+            from { opacity: 0; translate: 0 var(--motion-distance, 22px); }
+            to { opacity: 1; translate: 0 0; }
+        }
+
+        @keyframes sabana-hero-image {
+            from { opacity: 0; scale: .91; translate: 0 16px; }
+            to { opacity: 1; scale: 1; translate: 0 0; }
+        }
+
+        @keyframes sabana-float {
+            0%, 100% { translate: 0 0; }
+            50% { translate: 0 -8px; }
+        }
+
+        @keyframes sabana-filter-enter {
+            from { opacity: 0; translate: 0 10px; scale: .98; }
+            to { opacity: 1; translate: 0 0; scale: 1; }
+        }
+
+        @keyframes sabana-faq-enter {
+            from { opacity: 0; translate: 0 -5px; }
+            to { opacity: 1; translate: 0 0; }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            /* Hero muncul berurutan, tanpa menunggu aset gambar. */
+            .hero-copy > .eyebrow,
+            .hero-copy > h1,
+            .hero-copy > p,
+            .hero-copy > .hero-actions {
+                animation: sabana-enter .65s cubic-bezier(.22, 1, .36, 1) backwards;
+            }
+            .hero-copy > h1 { animation-delay: .10s; }
+            .hero-copy > p { animation-delay: .20s; }
+            .hero-copy > .hero-actions { animation-delay: .30s; }
+            .hero-visual {
+                animation: sabana-hero-image .85s cubic-bezier(.22, 1, .36, 1) .15s backwards;
+            }
+            .hero-note {
+                animation: sabana-float 2.1s ease-in-out 1.1s 2;
+            }
+            .hero-sticker {
+                animation: sabana-float 2s ease-in-out 1.4s 2;
+            }
+
+            /* Scroll reveal. Class ditambahkan hanya jika browser mendukung observer. */
+            .motion-pending:not(:focus-within) {
+                opacity: 0;
+                translate: 0 var(--motion-distance, 22px);
+            }
+            .motion-revealed {
+                animation: sabana-enter .65s cubic-bezier(.22, 1, .36, 1)
+                    var(--motion-delay, 0ms) backwards;
+            }
+            .motion-revealed:focus-within { animation: none; }
+
+            .menu-item.motion-filter-enter {
+                animation: sabana-filter-enter .35s ease-out backwards;
+            }
+            .faq-list .accordion-collapse.show .accordion-body {
+                animation: sabana-faq-enter .25s ease-out;
+            }
+
+            /* Micro-interactions pada perangkat yang mendukung hover. */
+            .btn-brand i, .btn-outline-brand i, .btn-detail i,
+            .promise-icon, .contact-icon, .partner-feature > i,
+            .brand-mark, .footer-link {
+                transition: translate .25s ease, rotate .25s ease, scale .25s ease, color .2s ease;
+            }
+            .partner-feature {
+                transition: translate .25s ease, background .25s ease, border-color .25s ease;
+            }
+            .category-btn { transition: color .2s ease, background .2s ease, border-color .2s ease, scale .2s ease; }
+            .category-btn:active, .btn-brand:active, .btn-outline-brand:active { scale: .97; }
+
+            @media (hover: hover) and (pointer: fine) {
+                .btn-brand:hover i, .btn-outline-brand:hover i, .btn-detail:hover i { translate: 3px 0; }
+                .navbar-brand:hover .brand-mark { rotate: 8deg; scale: 1.08; }
+                .promise-card:hover .promise-icon,
+                .contact-row:hover .contact-icon { scale: 1.10; rotate: -5deg; }
+                .partner-feature:hover {
+                    translate: 0 -4px;
+                    background: rgba(255,255,255,.17);
+                    border-color: rgba(255,255,255,.42);
+                }
+                .partner-feature:hover > i { scale: 1.12; }
+                .footer-link:hover { translate: 3px 0; }
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .motion-pending, .motion-revealed { --motion-distance: 14px; }
+        }
+
+        @media print {
+            .motion-pending, .motion-revealed, .motion-filter-enter,
+            .hero-copy > *, .hero-visual, .hero-note, .hero-sticker {
+                opacity: 1 !important;
+                translate: none !important;
+                scale: none !important;
+                animation: none !important;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             *, *::before, *::after {
@@ -1013,13 +1142,13 @@
 
     <div class="announcement">
         Selamat datang di Sabana Fried Chicken.
-        <a href="/menu">Jelajahi pilihan menu <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        <a href="{{ route('menu') }}">Jelajahi pilihan menu <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
     </div>
 
     <header>
         <nav class="navbar navbar-expand-lg site-navbar" aria-label="Navigasi utama">
             <div class="container">
-                <a class="navbar-brand" href="/" aria-label="Sabana, kembali ke beranda">
+                <a class="navbar-brand" href="{{ route('home') }}" aria-label="Sabana, kembali ke beranda">
                     <span class="brand-mark" aria-hidden="true"><i class="bi bi-fire"></i></span>
                     Sabana<span class="brand-dot">.</span>
                 </a>
@@ -1041,7 +1170,7 @@
                         <li class="nav-item"><a class="nav-link" href="#hubungi">Kontak</a></li>
                     </ul>
                     <div class="navbar-action d-flex justify-content-lg-end">
-                        <a href="/dashboard" class="btn-brand">
+                        <a href="{{ route('dashboard') }}" class="btn-brand">
                             <i class="bi bi-person-circle" aria-hidden="true"></i>
                             Login
                         </a>
@@ -1065,7 +1194,7 @@
                                     bersama keluarga, teman, maupun orang-orang terdekat.
                                 </p>
                                 <div class="hero-actions">
-                                    <a href="/menu" class="btn-brand">
+                                    <a href="{{ route('menu') }}" class="btn-brand">
                                         Jelajahi Menu <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
                                     </a>
                                     <a href="#tentang" class="btn-outline-brand">
@@ -1104,15 +1233,32 @@
                 <div class="section-heading">
                     <span class="eyebrow">Pilihan favorit</span>
                     <h2 id="menu-title">Temukan Menu Favoritmu</h2>
-                    <p>Jelajahi beberapa pilihan menu Sabana. Untuk daftar produk, harga, dan ketersediaan terbaru, kunjungi halaman menu.</p>
+                    <p>Jelajahi hingga lima pilihan menu Sabana. Buka halaman Menu untuk melihat katalog lengkap.</p>
                 </div>
+
+                @php
+                    // Data dikirim oleh controller yang menggunakan sumber sama dengan halaman Menu.
+                    $catalogCategories = $categories ?? collect();
+                    $previewItems = $catalogCategories->flatMap(function ($category) {
+                        return $category->products->map(function ($product) use ($category) {
+                            return ['category' => $category, 'product' => $product];
+                        })->values();
+                    })->take(5)->values();
+                    $previewCategories = $previewItems->pluck('category')->unique('id')->values();
+                    $catalogCount = $previewItems->count();
+                @endphp
 
                 <div class="menu-tools">
                     <div class="category-list" role="group" aria-label="Filter kategori menu">
                         <button class="category-btn is-active" type="button" data-filter="all" aria-pressed="true">Semua Menu</button>
-                        <button class="category-btn" type="button" data-filter="crispy" aria-pressed="false">Ayam Crispy</button>
-                        <button class="category-btn" type="button" data-filter="bakar" aria-pressed="false">Ayam Bakar</button>
-                        <button class="category-btn" type="button" data-filter="combo" aria-pressed="false">Paket Combo</button>
+                        @foreach($previewCategories as $category)
+                            @if($category->products->isNotEmpty())
+                                <button class="category-btn" type="button"
+                                        data-filter="{{ $category->id }}" aria-pressed="false">
+                                    {{ $category->category_name }}
+                                </button>
+                            @endif
+                        @endforeach
                     </div>
 
                     <label class="menu-search">
@@ -1122,106 +1268,66 @@
                     </label>
                 </div>
 
-                <p class="small text-muted mb-3" id="menuResultCount" aria-live="polite">Menampilkan 4 menu</p>
+                <p class="small text-muted mb-3" id="menuResultCount" aria-live="polite">Menampilkan {{ $catalogCount }} menu</p>
 
-                <div class="row g-4" id="menuGrid">
-                    <div class="col-sm-6 col-lg-3 menu-item" data-category="crispy" data-name="ayam crispy original">
-                        <article class="menu-card">
-                            <div class="menu-image-wrap">
-                                <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?q=80&w=650&auto=format&fit=crop"
-                                     alt="Ayam crispy original" loading="lazy">
-                                <span class="menu-tag">Ayam Crispy</span>
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-5 g-4 justify-content-center" id="menuGrid">
+                    @foreach($previewItems as $item)
+                        @php
+                            $category = $item['category'];
+                            $product = $item['product'];
+                        @endphp
+                            <div class="col menu-item"
+                                 data-id="{{ $product->id }}"
+                                 data-category="{{ $category->id }}"
+                                 data-name="{{ $product->product_name }}"
+                                 data-description="{{ $product->description ?? '' }}"
+                                 data-category-name="{{ $category->category_name }}">
+                                <article class="menu-card">
+                                    <div class="menu-image-wrap">
+                                        @if($product->image)
+                                            <img class="menu-product-image"
+                                                 src="{{ asset('storage/' . $product->image) }}"
+                                                 alt="{{ $product->product_name }}" loading="lazy">
+                                            <div class="menu-image-fallback" hidden aria-hidden="true">
+                                                <i class="bi bi-egg-fried"></i>
+                                            </div>
+                                        @else
+                                            <div class="menu-image-fallback" aria-hidden="true">
+                                                <i class="bi bi-egg-fried"></i>
+                                            </div>
+                                        @endif
+                                        <span class="menu-tag">{{ $category->category_name }}</span>
+                                    </div>
+                                    <div class="menu-card-body">
+                                        <h3>{{ $product->product_name }}</h3>
+                                        <p>{{ $product->description
+                                            ? \Illuminate\Support\Str::limit($product->description, 90)
+                                            : 'Menu pilihan Sabana Fried Chicken.' }}</p>
+                                        <div class="menu-card-bottom">
+                                            <span class="menu-price">Rp {{ number_format($product->price, 0, ',', '.') }}</span>
+                                            <button class="btn-detail" type="button" data-product-detail
+                                                    data-name="{{ $product->product_name }}"
+                                                    data-price="Rp {{ number_format($product->price, 0, ',', '.') }}"
+                                                    data-description="{{ $product->description ?? '' }}"
+                                                    data-category="{{ $category->category_name }}"
+                                                    data-image="{{ $product->image ? asset('storage/' . $product->image) : '' }}">
+                                                Detail <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </article>
                             </div>
-                            <div class="menu-card-body">
-                                <h3>Ayam Crispy Original</h3>
-                                <p>Pilihan ayam goreng dengan balutan tepung renyah.</p>
-                                <div class="menu-card-bottom">
-                                    <span class="menu-price">Rp 25.000</span>
-                                    <button class="btn-detail" type="button" data-product-detail
-                                            data-name="Ayam Crispy Original" data-price="Rp 25.000"
-                                            data-image="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?q=80&w=900&auto=format&fit=crop">
-                                        Detail <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-
-                    <div class="col-sm-6 col-lg-3 menu-item" data-category="bakar" data-name="ayam bakar madu">
-                        <article class="menu-card">
-                            <div class="menu-image-wrap">
-                                <img src="https://images.unsplash.com/photo-1569691899455-88464f6d3ab1?q=80&w=650&auto=format&fit=crop"
-                                     alt="Ayam bakar madu" loading="lazy">
-                                <span class="menu-tag">Ayam Bakar</span>
-                            </div>
-                            <div class="menu-card-body">
-                                <h3>Ayam Bakar Madu</h3>
-                                <p>Alternatif menu ayam dengan sajian bercita rasa manis gurih.</p>
-                                <div class="menu-card-bottom">
-                                    <span class="menu-price">Rp 28.000</span>
-                                    <button class="btn-detail" type="button" data-product-detail
-                                            data-name="Ayam Bakar Madu" data-price="Rp 28.000"
-                                            data-image="https://images.unsplash.com/photo-1569691899455-88464f6d3ab1?q=80&w=900&auto=format&fit=crop">
-                                        Detail <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-
-                    <div class="col-sm-6 col-lg-3 menu-item" data-category="combo" data-name="paket combo berdua">
-                        <article class="menu-card">
-                            <div class="menu-image-wrap">
-                                <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=650&auto=format&fit=crop"
-                                     alt="Paket combo untuk dua orang" loading="lazy">
-                                <span class="menu-tag">Paket Combo</span>
-                            </div>
-                            <div class="menu-card-body">
-                                <h3>Paket Combo Berdua</h3>
-                                <p>Pilihan paket untuk dinikmati bersama orang terdekat.</p>
-                                <div class="menu-card-bottom">
-                                    <span class="menu-price">Rp 55.000</span>
-                                    <button class="btn-detail" type="button" data-product-detail
-                                            data-name="Paket Combo Berdua" data-price="Rp 55.000"
-                                            data-image="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=900&auto=format&fit=crop">
-                                        Detail <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-
-                    <div class="col-sm-6 col-lg-3 menu-item" data-category="crispy" data-name="ayam spicy gurih">
-                        <article class="menu-card">
-                            <div class="menu-image-wrap">
-                                <img src="https://images.unsplash.com/photo-1562967914-608f82629710?q=80&w=650&auto=format&fit=crop"
-                                     alt="Ayam spicy gurih" loading="lazy">
-                                <span class="menu-tag">Ayam Crispy</span>
-                            </div>
-                            <div class="menu-card-body">
-                                <h3>Ayam Spicy Gurih</h3>
-                                <p>Pilihan menu ayam dengan sentuhan rasa pedas.</p>
-                                <div class="menu-card-bottom">
-                                    <span class="menu-price">Rp 27.000</span>
-                                    <button class="btn-detail" type="button" data-product-detail
-                                            data-name="Ayam Spicy Gurih" data-price="Rp 27.000"
-                                            data-image="https://images.unsplash.com/photo-1562967914-608f82629710?q=80&w=900&auto=format&fit=crop">
-                                        Detail <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
+                    @endforeach
                 </div>
 
-                <div class="menu-empty mt-4" id="menuEmpty" hidden>
+                <div class="menu-empty mt-4" id="menuEmpty" @if($catalogCount > 0) hidden @endif>
                     <i class="bi bi-search" aria-hidden="true"></i>
-                    <strong>Menu tidak ditemukan.</strong>
-                    <div class="small">Coba kata kunci atau kategori yang berbeda.</div>
+                    <strong id="menuEmptyTitle">{{ $catalogCount > 0 ? 'Menu tidak ditemukan.' : 'Menu belum tersedia.' }}</strong>
+                    <div class="small" id="menuEmptyText">{{ $catalogCount > 0 ? 'Coba kata kunci atau kategori yang berbeda.' : 'Silakan periksa halaman menu untuk informasi produk.' }}</div>
                 </div>
 
                 <div class="menu-footer">
-                    <a href="/menu" class="btn-outline-brand">
+                    <a href="{{ route('menu') }}" class="btn-outline-brand">
                         Lihat Semua Menu <i class="bi bi-arrow-right" aria-hidden="true"></i>
                     </a>
                 </div>
@@ -1489,7 +1595,7 @@
         <div class="container">
             <div class="row g-4">
                 <div class="col-lg-4">
-                    <a href="/" class="footer-brand">Sabana<span>.</span></a>
+                    <a href="{{ route('home') }}" class="footer-brand">Sabana<span>.</span></a>
                     <p class="footer-copy">
                         Sabana Fried Chicken memulai perjalanannya pada 2006 dan mengembangkan
                         jaringan kemitraan di berbagai wilayah Indonesia.
@@ -1499,7 +1605,7 @@
                 <div class="col-6 col-lg-2">
                     <h2 class="footer-title">Jelajahi</h2>
                     <a href="#beranda" class="footer-link">Beranda</a>
-                    <a href="/menu" class="footer-link">Menu</a>
+                    <a href="{{ route('menu') }}" class="footer-link">Menu</a>
                     <a href="#tentang" class="footer-link">Tentang Kami</a>
                     <a href="#kemitraan" class="footer-link">Kemitraan</a>
                 </div>
@@ -1530,7 +1636,7 @@
             </div>
 
             <div class="footer-bottom">
-                &copy; 2026 Sabana Fried Chicken. Dikembangkan oleh Kelompok 5 Sistem Informasi Telkom University.
+                &copy; {{ date('Y') }} Sabana Fried Chicken. Dikembangkan oleh Kelompok 5 Sistem Informasi Telkom University.
             </div>
         </div>
     </footer>
@@ -1548,15 +1654,22 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                 </div>
                 <div class="modal-body">
-                    <img id="productModalImage" src="" alt="">
+                    <div class="modal-menu-media">
+                        <img id="productModalImage" alt="" hidden>
+                        <div class="menu-image-fallback" id="productModalPlaceholder" aria-hidden="true">
+                            <i class="bi bi-egg-fried"></i>
+                        </div>
+                    </div>
+                    <div class="small fw-bold text-muted mt-3" id="productModalCategory"></div>
                     <div class="product-modal-price" id="productModalPrice"></div>
+                    <p class="small mt-2 mb-0" id="productModalDescription"></p>
                     <p class="small text-muted mt-2 mb-0">
                         Informasi ini merupakan pratinjau. Harga dan ketersediaan produk dapat berubah
                         sesuai outlet. Silakan periksa halaman menu atau hubungi outlet terkait.
                     </p>
                 </div>
                 <div class="modal-footer border-0">
-                    <a href="/menu" class="btn-brand">
+                    <a href="{{ route('menu') }}" class="btn-brand">
                         Buka Halaman Menu <i class="bi bi-arrow-right" aria-hidden="true"></i>
                     </a>
                 </div>
@@ -1597,6 +1710,73 @@
                 });
             });
 
+
+            // ANIMASI TAMBAHAN: reveal sekali saat elemen masuk viewport.
+            const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+            const motionGroups = [
+                [".section-heading", 0],
+                [".menu-tools", 0],
+                ["#menuGrid > .menu-item", 75],
+                [".menu-footer", 0],
+                [".promise-section .row > div", 75],
+                ["#tentang .row > div", 110],
+                [".partner-panel .row > .col-lg-5", 0],
+                [".partner-panel .col-lg-7 .row > div", 70],
+                ["#faq .col-lg-4", 0],
+                [".faq-list .accordion-item", 55],
+                ["#hubungi .col-lg-5, #hubungi .col-lg-7", 100],
+                [".site-footer .row > div", 55]
+            ];
+            const motionTargets = new Set();
+            let motionObserver;
+            const revealMotion = (element, animate = true) => {
+                motionObserver?.unobserve(element);
+                if (!element.classList.contains("motion-pending")) return;
+                element.classList.remove("motion-pending");
+                if (animate && !motionPreference.matches) {
+                    element.classList.add("motion-revealed");
+                }
+            };
+
+            if ("IntersectionObserver" in window && !motionPreference.matches) {
+                motionObserver = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) revealMotion(entry.target);
+                    });
+                }, { threshold: 0.08 });
+
+                motionGroups.forEach(([selector, step]) => {
+                    document.querySelectorAll(selector).forEach((element, index) => {
+                        if (motionTargets.has(element)) return;
+                        motionTargets.add(element);
+                        element.style.setProperty("--motion-delay", Math.min(index * step, 240) + "ms");
+                        element.classList.add("motion-pending");
+                        motionObserver.observe(element);
+                        // Navigasi keyboard tidak perlu menunggu animasi.
+                        element.addEventListener("focusin", () => revealMotion(element, false));
+                    });
+                });
+            }
+
+            motionPreference.addEventListener?.("change", (event) => {
+                if (event.matches) {
+                    motionObserver?.disconnect();
+                    motionTargets.forEach((element) => {
+                        element.classList.remove("motion-pending", "motion-revealed", "motion-filter-enter");
+                    });
+                }
+            });
+
+            // Animasi singkat hanya untuk kartu yang baru tampil dari filter.
+            const animateFilteredItem = (item) => {
+                revealMotion(item, false);
+                item.classList.remove("motion-revealed", "motion-filter-enter");
+                if (motionPreference.matches) return;
+                // Memulai ulang animasi saat kategori berubah.
+                void item.offsetWidth;
+                item.classList.add("motion-filter-enter");
+            };
+
             // Filter kategori dan pencarian menu.
             const categoryButtons = [...document.querySelectorAll("[data-filter]")];
             const menuItems = [...document.querySelectorAll(".menu-item")];
@@ -1611,17 +1791,29 @@
 
                 menuItems.forEach((item) => {
                     const categoryMatch = activeCategory === "all" || item.dataset.category === activeCategory;
-                    const nameMatch = (item.dataset.name || "").toLocaleLowerCase("id").includes(keyword);
+                    const searchable = [item.dataset.name, item.dataset.description, item.dataset.categoryName]
+                        .join(" ").toLocaleLowerCase("id");
+                    const nameMatch = keyword.split(/\s+/).filter(Boolean).every((word) => searchable.includes(word));
                     const isVisible = categoryMatch && nameMatch;
 
+                    const wasHidden = item.hidden;
                     item.hidden = !isVisible;
-                    if (isVisible) visibleCount += 1;
+                    if (isVisible) {
+                        visibleCount += 1;
+                        if (wasHidden) animateFilteredItem(item);
+                    }
                 });
 
                 if (resultCount) {
                     resultCount.textContent = `Menampilkan ${visibleCount} dari ${menuItems.length} menu`;
                 }
-                if (emptyState) emptyState.hidden = visibleCount !== 0;
+                if (emptyState) {
+                    emptyState.hidden = visibleCount !== 0;
+                    document.getElementById("menuEmptyTitle").textContent = menuItems.length
+                        ? "Menu tidak ditemukan." : "Menu belum tersedia.";
+                    document.getElementById("menuEmptyText").textContent = menuItems.length
+                        ? "Coba kata kunci atau kategori yang berbeda." : "Silakan periksa halaman menu untuk informasi produk.";
+                }
             };
 
             categoryButtons.forEach((button) => {
@@ -1639,27 +1831,70 @@
             });
 
             searchInput?.addEventListener("input", updateMenu);
+            updateMenu();
+
+            // Tangani gambar gagal dimuat, termasuk gambar yang sudah gagal sebelum event terpasang.
+            document.querySelectorAll(".menu-product-image").forEach((image) => {
+                const showFallback = () => {
+                    image.hidden = true;
+                    image.closest(".menu-image-wrap")?.querySelector(".menu-image-fallback")?.removeAttribute("hidden");
+                };
+                image.addEventListener("error", showFallback, { once: true });
+                if (image.complete && image.naturalWidth === 0) showFallback();
+            });
 
             // Modal detail produk. Tombol ini hanya menampilkan detail, bukan membuat transaksi.
             const modalElement = document.getElementById("productModal");
             const modalImage = document.getElementById("productModalImage");
             const modalTitle = document.getElementById("productModalTitle");
             const modalPrice = document.getElementById("productModalPrice");
+            const modalDescription = document.getElementById("productModalDescription");
+            const modalCategory = document.getElementById("productModalCategory");
+            const modalPlaceholder = document.getElementById("productModalPlaceholder");
+            let modalTrigger = null;
+
+            modalImage.addEventListener("load", () => {
+                if (modalImage.naturalWidth > 0 && modalImage.getAttribute("src")) {
+                    modalImage.hidden = false;
+                    modalPlaceholder.hidden = true;
+                }
+            });
+            modalImage.addEventListener("error", () => {
+                modalImage.hidden = true;
+                modalPlaceholder.hidden = false;
+            });
+            modalElement.addEventListener("hidden.bs.modal", () => {
+                if (modalTrigger && !modalTrigger.closest("[hidden]")) modalTrigger.focus();
+                else searchInput?.focus();
+                modalTrigger = null;
+            });
 
             document.querySelectorAll("[data-product-detail]").forEach((button) => {
                 button.addEventListener("click", () => {
                     if (!window.bootstrap || !modalElement) {
-                        window.location.href = "/menu";
+                        window.location.href = @json(route('menu'));
                         return;
                     }
 
                     const productName = button.dataset.name || "Detail Menu";
                     modalTitle.textContent = productName;
                     modalPrice.textContent = button.dataset.price || "";
-                    modalImage.src = button.dataset.image || "";
+                    modalDescription.textContent = button.dataset.description || "Menu pilihan Sabana Fried Chicken.";
+                    modalCategory.textContent = button.dataset.category || "";
                     modalImage.alt = productName;
-
-                    window.bootstrap.Modal.getOrCreateInstance(modalElement).show();
+                    modalImage.hidden = true;
+                    modalPlaceholder.hidden = false;
+                    if (button.dataset.image) {
+                        modalImage.src = button.dataset.image;
+                        if (modalImage.complete && modalImage.naturalWidth > 0) {
+                            modalImage.hidden = false;
+                            modalPlaceholder.hidden = true;
+                        }
+                    } else {
+                        modalImage.removeAttribute("src");
+                    }
+                    modalTrigger = button;
+                    window.bootstrap.Modal.getOrCreateInstance(modalElement).show(button);
                 });
             });
         })();
