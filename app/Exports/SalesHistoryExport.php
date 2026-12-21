@@ -134,7 +134,7 @@ class SalesHistoryExport implements
                     'fill' => [
                         'fillType' => Fill::FILL_SOLID,
                         'startColor' => [
-                            'rgb' => '1E3A5F',
+                            'rgb' => 'A61E22',
                         ],
                     ],
                     'alignment' => [
@@ -146,7 +146,7 @@ class SalesHistoryExport implements
                         'allBorders' => [
                             'borderStyle' => Border::BORDER_THIN,
                             'color' => [
-                                'rgb' => 'D1D5DB',
+                                'rgb' => 'FFFFFF',
                             ],
                         ],
                     ],
@@ -165,7 +165,7 @@ class SalesHistoryExport implements
                             'font' => [
                                 'size' => 10,
                                 'color' => [
-                                    'rgb' => '374151',
+                                    'rgb' => '333333',
                                 ],
                             ],
                             'alignment' => [
@@ -175,7 +175,7 @@ class SalesHistoryExport implements
                                 'allBorders' => [
                                     'borderStyle' => Border::BORDER_THIN,
                                     'color' => [
-                                        'rgb' => 'E5E7EB',
+                                        'rgb' => 'E8DCC8',
                                     ],
                                 ],
                             ],
@@ -193,7 +193,7 @@ class SalesHistoryExport implements
                             $sheet->getStyle("A{$row}:F{$row}")
                                 ->getFill()
                                 ->getStartColor()
-                                ->setRGB('F3F6FA');
+                                ->setRGB('FFF4C7');
                         }
 
                         $sheet->getRowDimension($row)->setRowHeight(23);
@@ -225,15 +225,18 @@ class SalesHistoryExport implements
                     'TOTAL PENJUALAN'
                 );
 
-                $formula = $lastRow >= 2
-                    ? "=SUMIF(E2:E{$lastRow},\"Selesai\",F2:F{$lastRow})"
-                    : '=0';
+                // Hitung langsung dari database
+                $totalSales = (clone SalesHistoryQuery::build($this->filters))
+                    ->where('t.status', 'completed')
+                    ->sum('t.total_price');
 
+                // Masukkan angka hasil perhitungan
                 $sheet->setCellValue(
                     "F{$totalRow}",
-                    $formula
+                    (float) $totalSales
                 );
 
+                // Styling total: kuning pucat
                 $sheet->getStyle("A{$totalRow}:F{$totalRow}")
                     ->applyFromArray([
                         'font' => [
@@ -246,7 +249,7 @@ class SalesHistoryExport implements
                         'fill' => [
                             'fillType' => Fill::FILL_SOLID,
                             'startColor' => [
-                                'rgb' => '1E3A5F',
+                                'rgb' => 'A61E22',
                             ],
                         ],
                         'alignment' => [
@@ -256,7 +259,7 @@ class SalesHistoryExport implements
                             'top' => [
                                 'borderStyle' => Border::BORDER_MEDIUM,
                                 'color' => [
-                                    'rgb' => '1E3A5F',
+                                    'rgb' => 'FFFFFF',
                                 ],
                             ],
                         ],
@@ -270,7 +273,7 @@ class SalesHistoryExport implements
                     ->getAlignment()
                     ->setHorizontal(Alignment::HORIZONTAL_RIGHT);
 
-                $sheet->getRowDimension($totalRow)->setRowHeight(28);
+                $sheet->getRowDimension($totalRow)->setRowHeight(30);
 
                 // =====================================
                 // FORMAT RUPIAH

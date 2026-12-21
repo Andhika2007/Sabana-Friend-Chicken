@@ -64,7 +64,10 @@ Route::get('/', function () {
 
 Route::get('/menu', [MenuController::class, 'index'])
     ->name('menu');
-
+    
+Route::get('/kemitraan', function () {
+    return view('kemitraan');
+})->name('kemitraan');
 
 /*
 |--------------------------------------------------------------------------
