@@ -432,22 +432,33 @@ Route::middleware('auth')->group(function () {
         | OWNER ONLY
         */
 
-        Route::prefix('recipes')
-            ->name('recipes.')
-            ->group(function () {
+        Route::middleware(['auth', 'role:owner'])->group(function () {
 
-                // Daftar resep
-                Route::get('/', [RecipeController::class, 'index'])
-                    ->name('index');
+        // Daftar resep
+        Route::get('/recipes', [RecipeController::class, 'index'])
+            ->name('recipes.index');
 
-                // Form edit resep
-                Route::get('/{product}/edit', [RecipeController::class, 'edit'])
-                    ->name('edit');
+        // Tambah resep
+        Route::get('/recipes/create', [RecipeController::class, 'create'])
+            ->name('recipes.create');
 
-                // Update resep
-                Route::put('/{product}', [RecipeController::class, 'update'])
-                    ->name('update');
-            });
+        // Simpan pilihan produk
+        Route::post('/recipes', [RecipeController::class, 'store'])
+            ->name('recipes.store');
+
+        // Edit resep
+        Route::get('/recipes/{product}/edit', [RecipeController::class, 'edit'])
+            ->name('recipes.edit');
+
+        // Update komposisi
+        Route::put('/recipes/{product}', [RecipeController::class, 'update'])
+            ->name('recipes.update');
+
+        // Hapus resep
+        Route::delete('/recipes/{product}', [RecipeController::class, 'destroy'])
+            ->name('recipes.destroy');
+
+    });
 
 
         /*
